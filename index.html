@@ -1,0 +1,3597 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MARIA COFFEE — Biarkan Rasa Bertabrakan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond / Playfair Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              espresso: {
+                950: "#0D0705",
+                900: "#120B08",
+                800: "#1B110C",
+                700: "#261811",
+                600: "#382419",
+              },
+              cream: {
+                50: "#FAF7F2",
+                100: "#F3ECE4",
+                200: "#E5DACD",
+                300: "#D2C2B0",
+              },
+              caramel: {
+                300: "#E2C39B",
+                400: "#D4AF83",
+                500: "#C49A6C",
+                600: "#A67C50",
+              },
+            },
+            fontFamily: {
+              serif: [
+                '"Cormorant Garamond"',
+                '"Playfair Display"',
+                "Georgia",
+                "serif",
+              ],
+              display: [
+                '"Playfair Display"',
+                '"Cormorant Garamond"',
+                "Georgia",
+                "serif",
+              ],
+              sans: [
+                '"Plus Jakarta Sans"',
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #120b08;
+        color: #f3ece4;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #120b08;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4a3326;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #c49a6c;
+      }
+
+      .hero-radial {
+        background: radial-gradient(
+          circle at 64% 52%,
+          #2b1a12 0%,
+          #190f0a 48%,
+          #0e0806 100%
+        );
+      }
+
+      .text-editorial-serif {
+        font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+        letter-spacing: -0.02em;
+      }
+
+      .grain-overlay {
+        background-image: radial-gradient(
+          rgba(255, 248, 240, 0.03) 1px,
+          transparent 0
+        );
+        background-size: 24px 24px;
+      }
+
+      @keyframes pulseLine {
+        0%,
+        100% {
+          transform: scaleY(0.4);
+          opacity: 0.35;
+        }
+        50% {
+          transform: scaleY(1);
+          opacity: 0.95;
+        }
+      }
+      .scroll-pulse {
+        animation: pulseLine 2.2s ease-in-out infinite;
+        transform-origin: top;
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased selection:bg-caramel-500 selection:text-espresso-950"
+  >
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                    -->
+    <!-- ===================================================================== -->
+    <header
+      id="mainNavbar"
+      class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent"
+    >
+      <div
+        class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 h-20 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-10 lg:gap-14">
+          <a
+            href="#hero"
+            class="group flex flex-col leading-[0.86] text-cream-100 select-none"
+          >
+            <span
+              class="font-display text-[17px] sm:text-[19px] font-semibold tracking-[0.04em] group-hover:text-caramel-400 transition-colors"
+              >MARIA</span
+            >
+            <span
+              class="font-display text-[17px] sm:text-[19px] font-semibold tracking-[0.04em] group-hover:text-caramel-400 transition-colors"
+              >COFFEE</span
+            >
+          </a>
+
+          <nav
+            class="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.18em] uppercase text-cream-100/80"
+          >
+            <a
+              href="#hero"
+              class="nav-link hover:text-caramel-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-caramel-400"
+              >BERANDA</a
+            >
+            <button
+              type="button"
+              onclick="openCustomizer('collision')"
+              class="hover:text-caramel-400 transition-colors uppercase tracking-[0.18em]"
+            >
+              KOLEKSI
+            </button>
+            <button
+              type="button"
+              onclick="openModal('archivesModal')"
+              class="hover:text-caramel-400 transition-colors uppercase tracking-[0.18em]"
+            >
+              FILOSOFI
+            </button>
+            <button
+              type="button"
+              onclick="openModal('contactModal')"
+              class="hover:text-caramel-400 transition-colors uppercase tracking-[0.18em]"
+            >
+              KONTAK
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5">
+          <button
+            type="button"
+            onclick="toggleSearchBar()"
+            aria-label="Cari racikan"
+            class="p-2.5 rounded-full text-cream-100/80 hover:text-cream-100 hover:bg-white/5 transition-colors"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="signInBtn"
+            onclick="openModal('signInModal')"
+            class="px-4 sm:px-5 py-2 rounded-full border border-cream-100/35 text-[11px] font-medium tracking-[0.16em] uppercase text-cream-100 hover:border-caramel-400 hover:bg-caramel-500/10 transition-all"
+          >
+            MASUK
+          </button>
+
+          <button
+            type="button"
+            id="adminOrdersBtn"
+            onclick="openOrdersDataModal()"
+            aria-label="Data Pesanan Admin"
+            class="hidden px-3.5 py-2 rounded-full border border-caramel-500/40 bg-caramel-500/10 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-caramel-300 hover:bg-caramel-500/20 transition-all items-center gap-1.5"
+          >
+            <span>DATA PESANAN</span>
+            <span
+              id="ordersDataCountBadge"
+              class="px-1.5 py-0.5 rounded-full bg-caramel-500 text-espresso-950 text-[10px] font-bold"
+              >0</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            aria-label="Buka Tas Pesanan"
+            class="relative p-2.5 rounded-full text-cream-100/85 hover:text-caramel-400 hover:bg-white/5 transition-colors"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              />
+            </svg>
+            <span
+              id="cartCountBadge"
+              class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-caramel-500 text-espresso-950 text-[10px] font-bold flex items-center justify-center"
+              >0</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-label="Menu"
+            class="p-2.5 rounded-full text-cream-100 hover:bg-white/5 transition-colors"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M4 8h16M4 16h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="searchBarPanel"
+        class="hidden bg-espresso-900/95 backdrop-blur-md border-b border-cream-100/10 px-5 sm:px-14 py-4"
+      >
+        <div class="max-w-3xl mx-auto flex items-center gap-3">
+          <svg
+            class="w-4 h-4 text-caramel-400 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="quickSearchInput"
+            type="text"
+            placeholder="Cari racikan kopi, single-origin sangrai, atau seduhan dingin..."
+            class="w-full bg-transparent text-sm text-cream-100 placeholder-cream-100/40 focus:outline-none"
+            oninput="handleQuickSearch(this.value)"
+          />
+          <button
+            type="button"
+            onclick="toggleSearchBar()"
+            class="text-xs uppercase tracking-widest text-cream-100/50 hover:text-cream-100 px-2 py-1"
+          >
+            TUTUP
+          </button>
+        </div>
+        <div
+          id="quickSearchResults"
+          class="max-w-3xl mx-auto mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2"
+        ></div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: SCROLL-SCRUBBED HERO STAGE                                  -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative h-[290vh] bg-espresso-900">
+      <div
+        id="heroStickyStage"
+        class="sticky top-0 h-screen w-full overflow-hidden hero-radial grain-overlay flex items-center"
+      >
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_50%,rgba(196,154,108,0.13),transparent_62%)]"
+        ></div>
+
+        <div
+          id="heroWatermark"
+          class="pointer-events-none select-none absolute inset-0 flex flex-col justify-center items-end pr-4 sm:pr-12 lg:pr-20 z-10 transition-transform duration-150"
+        >
+          <div class="relative text-right leading-[0.86]">
+            <div
+              id="watermarkEcho"
+              class="hidden lg:block absolute -left-44 top-1 text-editorial-serif text-[7.5rem] xl:text-[9.2rem] font-semibold tracking-tight text-cream-100/[0.06] whitespace-nowrap"
+            >
+              MARIA<br />COFFE
+            </div>
+            <h1
+              id="watermarkMain"
+              class="text-editorial-serif text-[3.8rem] sm:text-[6.2rem] md:text-[7.5rem] xl:text-[9.4rem] font-semibold tracking-tight text-cream-100/90 transition-colors duration-300"
+            >
+              MARIA<br />COFFEE
+            </h1>
+          </div>
+        </div>
+
+        <canvas
+          id="heroCanvas"
+          class="absolute inset-0 w-full h-full z-20 pointer-events-none"
+        ></canvas>
+
+        <div
+          class="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pointer-events-none"
+        >
+          <div
+            id="heroLeftContent"
+            class="max-w-md pointer-events-auto transition-all duration-300"
+          >
+            <div
+              id="heroEyebrow"
+              class="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-caramel-400/90 mb-3"
+            >
+              <span>COLD BREW</span>
+              <span class="w-1 h-1 rounded-full bg-caramel-400/60"></span>
+              <span>ESPRESO</span>
+            </div>
+
+            <h2
+              id="heroHeadline"
+              class="text-editorial-serif text-4xl sm:text-5xl lg:text-[3.3rem] font-semibold leading-[1.06] text-cream-100 mb-4 tracking-tight"
+            >
+              “BIARKAN RASA<br />BERTABRAKAN.”
+            </h2>
+
+            <p
+              id="heroSubtext"
+              class="text-sm sm:text-[15px] text-cream-100/75 font-light leading-relaxed mb-7 max-w-sm"
+            >
+              Ekstraksi ganda murni dengan krema keemasan, sirup karamel lembut,
+              dan biji kopi panggang pilihan.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="openCustomizer(currentActiveStageKey)"
+                class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gradient-to-r from-caramel-500 to-caramel-600 hover:from-caramel-400 hover:to-caramel-500 text-espresso-950 font-semibold text-xs tracking-[0.14em] uppercase shadow-[0_10px_30px_rgba(196,154,108,0.28)] transition-all duration-300 active:scale-[0.98]"
+              >
+                <span>RACIK GELASMU</span>
+                <span
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  >→</span
+                >
+              </button>
+
+              <button
+                type="button"
+                id="autoPlayToggleBtn"
+                onclick="toggleHeroAutoPlay()"
+                class="inline-flex items-center gap-2 px-3.5 py-3 rounded-lg border border-cream-100/15 bg-espresso-950/50 backdrop-blur-sm text-[11px] tracking-[0.14em] uppercase text-cream-100/75 hover:text-cream-100 hover:border-caramel-400/50 transition-all"
+                title="Ubah mode animasi otomatis atau gulir manual"
+              >
+                <span
+                  id="autoPlayDot"
+                  class="w-2 h-2 rounded-full bg-caramel-400 animate-pulse"
+                ></span>
+                <span id="autoPlayLabel">GERAK OTOMATIS</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="absolute bottom-7 left-0 right-0 z-30 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex items-end justify-between pointer-events-none"
+        >
+          <div class="pointer-events-auto flex flex-col gap-2.5 w-52 sm:w-72">
+            <div
+              class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-cream-100/60"
+            >
+              <span id="stageLabelText">01 · ESPRESO</span>
+              <span id="stagePercentText">0%</span>
+            </div>
+            <div
+              id="heroProgressTrack"
+              onclick="scrubToClick(event)"
+              class="relative h-[3px] w-full bg-cream-100/15 rounded-full overflow-hidden cursor-pointer group"
+            >
+              <div
+                id="heroProgressFill"
+                class="h-full bg-gradient-to-r from-caramel-500 to-cream-100 rounded-full transition-all duration-75"
+                style="width: 12%"
+              ></div>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <button
+                type="button"
+                onclick="jumpToStage(0.05)"
+                class="stage-dot text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded text-cream-100 bg-white/10 hover:bg-caramel-500/30 transition-colors"
+                data-stage="0"
+              >
+                01 Espreso
+              </button>
+              <button
+                type="button"
+                onclick="jumpToStage(0.5)"
+                class="stage-dot text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded text-cream-100/50 hover:text-cream-100 hover:bg-white/10 transition-colors"
+                data-stage="1"
+              >
+                02 Kolisi
+              </button>
+              <button
+                type="button"
+                onclick="jumpToStage(0.92)"
+                class="stage-dot text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded text-cream-100/50 hover:text-cream-100 hover:bg-white/10 transition-colors"
+                data-stage="2"
+              >
+                03 Iced Latte
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="#pick-your-collision"
+            class="pointer-events-auto flex flex-col items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-cream-100/60 hover:text-caramel-400 transition-colors text-right"
+          >
+            <span>GULIR UNTUK MENJELAJAH</span>
+            <span
+              class="w-[1px] h-7 bg-gradient-to-b from-caramel-400 to-transparent scroll-pulse"
+            ></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: 'PILIH KOLISI ANDA'                                        -->
+    <!-- ===================================================================== -->
+    <section
+      id="pick-your-collision"
+      class="relative bg-cream-100 text-espresso-900 pt-20 sm:pt-28 pb-16 sm:pb-24"
+    >
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 sm:mb-16"
+        >
+          <div>
+            <span
+              class="block text-[11px] font-semibold tracking-[0.22em] uppercase text-caramel-600 mb-3"
+              >KOLEKSI UTAMA</span
+            >
+            <h2
+              class="text-editorial-serif text-5xl sm:text-6xl lg:text-[4.4rem] font-semibold leading-[0.94] tracking-tight text-espresso-900"
+            >
+              PILIH KOLISI<br />ANDA
+            </h2>
+          </div>
+
+          <p
+            class="text-sm sm:text-[15px] text-espresso-800/80 max-w-sm leading-relaxed md:pb-2"
+          >
+            Tiga cara mempertemukan espreso pekat dan susu dingin yang lembut.
+            Mulai dari yang hangat, akhiri dengan sensasi dingin, atau biarkan
+            keduanya bertabrakan di tengah.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 border border-espresso-900/15 bg-cream-50/40 rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(18,11,8,0.06)]"
+        >
+          <article
+            class="group flex flex-col border-b md:border-b-0 md:border-r border-espresso-900/15 transition-colors hover:bg-cream-50"
+          >
+            <div
+              class="relative aspect-[4/3] w-full bg-espresso-900 overflow-hidden"
+            >
+              <canvas
+                id="cardCanvasEspresso"
+                class="w-full h-full block transition-transform duration-700 group-hover:scale-105"
+              ></canvas>
+              <span
+                class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-espresso-950/70 backdrop-blur-md border border-cream-100/15 text-[10px] tracking-[0.16em] uppercase text-caramel-300"
+              >
+                PANAS · 60 ML
+              </span>
+            </div>
+
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                  <h3
+                    class="text-editorial-serif text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-espresso-900"
+                  >
+                    THE ESPRESSO
+                  </h3>
+                  <span
+                    class="text-xs font-bold tracking-wider text-caramel-600"
+                    >Rp 28.000</span
+                  >
+                </div>
+                <p
+                  class="text-xs sm:text-[13px] text-espresso-800/75 leading-relaxed mb-7"
+                >
+                  Double Shot Murni • Krema Emas • Karamel
+                </p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onclick="openCustomizer('espresso')"
+                  class="group/btn inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-espresso-900 hover:text-caramel-600 transition-colors py-1"
+                >
+                  <span>RACIK SEKARANG</span>
+                  <span
+                    class="transition-transform duration-300 group-hover/btn:translate-x-1.5"
+                    >→</span
+                  >
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="group flex flex-col border-b md:border-b-0 md:border-r border-espresso-900/15 transition-colors hover:bg-cream-50"
+          >
+            <div
+              class="relative aspect-[4/3] w-full bg-espresso-900 overflow-hidden"
+            >
+              <canvas
+                id="cardCanvasCollision"
+                class="w-full h-full block transition-transform duration-700 group-hover:scale-105"
+              ></canvas>
+              <span
+                class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-caramel-500/90 text-espresso-950 font-semibold text-[10px] tracking-[0.16em] uppercase"
+              >
+                SIGNATURE · PUSARAN
+              </span>
+            </div>
+
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                  <h3
+                    class="text-editorial-serif text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-espresso-900"
+                  >
+                    THE COLLISION
+                  </h3>
+                  <span
+                    class="text-xs font-bold tracking-wider text-caramel-600"
+                    >Rp 36.000</span
+                  >
+                </div>
+                <p
+                  class="text-xs sm:text-[13px] text-espresso-800/75 leading-relaxed mb-7"
+                >
+                  Pusaran Espreso & Susu Dingin • Signature
+                </p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onclick="openCustomizer('collision')"
+                  class="group/btn inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-espresso-900 hover:text-caramel-600 transition-colors py-1"
+                >
+                  <span>RACIK SEKARANG</span>
+                  <span
+                    class="transition-transform duration-300 group-hover/btn:translate-x-1.5"
+                    >→</span
+                  >
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="group flex flex-col transition-colors hover:bg-cream-50"
+          >
+            <div
+              class="relative aspect-[4/3] w-full bg-espresso-900 overflow-hidden"
+            >
+              <canvas
+                id="cardCanvasLatte"
+                class="w-full h-full block transition-transform duration-700 group-hover:scale-105"
+              ></canvas>
+              <span
+                class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-espresso-950/70 backdrop-blur-md border border-cream-100/15 text-[10px] tracking-[0.16em] uppercase text-caramel-300"
+              >
+                DINGIN · 350 ML
+              </span>
+            </div>
+
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                  <h3
+                    class="text-editorial-serif text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-espresso-900"
+                  >
+                    THE ICED LATTE
+                  </h3>
+                  <span
+                    class="text-xs font-bold tracking-wider text-caramel-600"
+                    >Rp 38.000</span
+                  >
+                </div>
+                <p
+                  class="text-xs sm:text-[13px] text-espresso-800/75 leading-relaxed mb-7"
+                >
+                  Susu Oat Dingin • Es Kristal • Biji Sangrai
+                </p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onclick="openCustomizer('latte')"
+                  class="group/btn inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-espresso-900 hover:text-caramel-600 transition-colors py-1"
+                >
+                  <span>RACIK SEKARANG</span>
+                  <span
+                    class="transition-transform duration-300 group-hover/btn:translate-x-1.5"
+                    >→</span
+                  >
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div
+          class="mt-16 sm:mt-20 pt-8 border-t border-espresso-900/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-espresso-800/60"
+        >
+          <span>DISANGRAI SEGAR SETIAP HARI · PADUAN SUMATRA & TORAJA</span>
+          <button
+            type="button"
+            onclick="openCustomizer('collision')"
+            class="text-espresso-900 font-semibold hover:text-caramel-600 transition-colors"
+          >
+            RACIK PAKET PILIHANMU →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-espresso-900 text-cream-100 border-t border-cream-100/10">
+      <div
+        class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-9 flex flex-col sm:flex-row items-center justify-between gap-6"
+      >
+        <a href="#hero" class="flex flex-col leading-[0.86] text-cream-100">
+          <span class="font-display text-base font-semibold tracking-[0.04em]"
+            >MARIA</span
+          >
+          <span class="font-display text-base font-semibold tracking-[0.04em]"
+            >COFFEE</span
+          >
+        </a>
+
+        <a
+          href="mailto:halo@mariacoffee.id"
+          class="text-xs tracking-[0.06em] text-cream-100/70 hover:text-caramel-400 transition-colors"
+        >
+          halo@mariacoffee.id
+        </a>
+
+        <p class="text-xs tracking-[0.06em] text-cream-100/55">
+          © 2026 Maria Coffee Indonesia
+        </p>
+      </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMIZER MODAL                                                      -->
+    <!-- ===================================================================== -->
+    <div id="customizerModal" class="fixed inset-0 z-50 hidden">
+      <div
+        onclick="closeCustomizer()"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 h-full w-full max-w-4xl ml-auto bg-espresso-900 border-l border-cream-100/15 shadow-2xl flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
+      >
+        <div
+          class="md:w-5/12 bg-espresso-950 relative flex flex-col justify-between p-6 sm:p-8 border-b md:border-b-0 md:border-r border-cream-100/10"
+        >
+          <div class="flex items-center justify-between">
+            <span
+              class="text-[10px] font-semibold tracking-[0.22em] uppercase text-caramel-400"
+              >PRATINJAU GELAS LANGSUNG</span
+            >
+            <button
+              type="button"
+              onclick="closeCustomizer()"
+              class="md:hidden p-2 rounded-full bg-white/5 text-cream-100"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div
+            class="my-4 relative aspect-square w-full max-w-[280px] mx-auto rounded-2xl overflow-hidden border border-cream-100/10 hero-radial"
+          >
+            <canvas
+              id="customizerPreviewCanvas"
+              class="w-full h-full block"
+            ></canvas>
+          </div>
+
+          <div
+            class="bg-espresso-900/90 border border-cream-100/10 rounded-xl p-4"
+          >
+            <div class="flex items-baseline justify-between mb-1">
+              <h4
+                id="previewDrinkTitle"
+                class="font-display text-lg font-semibold text-cream-100"
+              >
+                KOLISI SIGNATURE
+              </h4>
+              <span
+                id="previewDrinkPrice"
+                class="text-base font-bold text-caramel-400"
+                >Rp 36.000</span
+              >
+            </div>
+            <p
+              id="previewDrinkSummary"
+              class="text-xs text-cream-100/65 leading-relaxed"
+            >
+              Dark Roast Sumatra · Susu Oat Barista · Saus Karamel Asin · Es
+              Normal
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="md:w-7/12 p-6 sm:p-8 md:overflow-y-auto flex flex-col justify-between bg-espresso-900"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span
+                  class="text-[10px] tracking-[0.2em] uppercase text-cream-100/50"
+                  >EKSTRAKSI KHUSUS</span
+                >
+                <h3
+                  class="text-editorial-serif text-2xl sm:text-3xl font-semibold text-cream-100"
+                >
+                  Studio Racik Gelas
+                </h3>
+              </div>
+              <button
+                type="button"
+                onclick="closeCustomizer()"
+                aria-label="Tutup studio"
+                class="hidden md:flex w-9 h-9 rounded-full border border-cream-100/20 items-center justify-center text-cream-100/70 hover:text-cream-100 hover:border-caramel-400 transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="mb-5">
+              <label
+                class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel-400 mb-2.5"
+                >01 · Pilihan Dasar Minuman</label
+              >
+              <div class="grid grid-cols-3 gap-2.5" id="baseDrinkOptions">
+                <button
+                  type="button"
+                  onclick="selectCustomOption('base', 'espresso')"
+                  data-val="espresso"
+                  class="custom-opt-btn p-3 rounded-xl border text-left transition-all"
+                >
+                  <div class="font-display text-sm font-semibold">
+                    Espreso Murni
+                  </div>
+                  <div class="text-[11px] opacity-65 mt-0.5">
+                    Rp 28.000 · Panas
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('base', 'collision')"
+                  data-val="collision"
+                  class="custom-opt-btn p-3 rounded-xl border text-left transition-all"
+                >
+                  <div class="font-display text-sm font-semibold">
+                    Kolisi Signature
+                  </div>
+                  <div class="text-[11px] opacity-65 mt-0.5">
+                    Rp 36.000 · Pusaran
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('base', 'latte')"
+                  data-val="latte"
+                  class="custom-opt-btn p-3 rounded-xl border text-left transition-all"
+                >
+                  <div class="font-display text-sm font-semibold">
+                    Iced Latte
+                  </div>
+                  <div class="text-[11px] opacity-65 mt-0.5">
+                    Rp 38.000 · Dingin
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label
+                class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel-400 mb-2.5"
+                >02 · Profil Sangrai Biji Kopi</label
+              >
+              <div class="grid grid-cols-3 gap-2.5" id="roastOptions">
+                <button
+                  type="button"
+                  onclick="selectCustomOption('roast', 'Dark Roast Sumatra')"
+                  data-val="Dark Roast Sumatra"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Dark Roast Sumatra
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('roast', 'Medium Roast Toraja')"
+                  data-val="Medium Roast Toraja"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Medium Roast Toraja
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('roast', 'House Blend Karamel')"
+                  data-val="House Blend Karamel"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  House Blend Karamel
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label
+                class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel-400 mb-2.5"
+                >03 · Pilihan Susu Dingin</label
+              >
+              <div
+                class="grid grid-cols-2 sm:grid-cols-4 gap-2"
+                id="milkOptions"
+              >
+                <button
+                  type="button"
+                  onclick="selectCustomOption('milk', 'Susu Oat Barista')"
+                  data-val="Susu Oat Barista"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Susu Oat (+Rp 5.000)
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('milk', 'Susu Segar Full Cream')"
+                  data-val="Susu Segar Full Cream"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Full Cream
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('milk', 'Susu Almond')"
+                  data-val="Susu Almond"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Susu Almond (+Rp 5.000)
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('milk', 'Tanpa Susu')"
+                  data-val="Tanpa Susu"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Tanpa Susu
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label
+                class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel-400 mb-2.5"
+                >04 · Saus & Topping</label
+              >
+              <div
+                class="grid grid-cols-2 sm:grid-cols-4 gap-2"
+                id="drizzleOptions"
+              >
+                <button
+                  type="button"
+                  onclick="selectCustomOption('drizzle', 'Saus Karamel Asin')"
+                  data-val="Saus Karamel Asin"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Karamel Asin
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('drizzle', 'Gula Aren Organik')"
+                  data-val="Gula Aren Organik"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Gula Aren Organik
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('drizzle', 'Bubuk Kakao')"
+                  data-val="Bubuk Kakao"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Bubuk Kakao
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('drizzle', 'Tanpa Tambahan')"
+                  data-val="Tanpa Tambahan"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Tanpa Tambahan
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <label
+                class="block text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel-400 mb-2.5"
+                >05 · Takaran Es</label
+              >
+              <div class="grid grid-cols-3 gap-2.5" id="iceOptions">
+                <button
+                  type="button"
+                  onclick="selectCustomOption('ice', 'Es Normal')"
+                  data-val="Es Normal"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Es Normal
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('ice', 'Sedikit Es')"
+                  data-val="Sedikit Es"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Sedikit Es
+                </button>
+                <button
+                  type="button"
+                  onclick="selectCustomOption('ice', 'Tanpa Es')"
+                  data-val="Tanpa Es"
+                  class="custom-opt-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-all"
+                >
+                  Tanpa Es
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pt-4 border-t border-cream-100/10 flex items-center justify-between gap-4"
+          >
+            <div>
+              <span
+                class="block text-[10px] uppercase tracking-[0.16em] text-cream-100/50"
+                >TOTAL HARGA</span
+              >
+              <span
+                id="customizerBottomPrice"
+                class="font-display text-2xl font-bold text-cream-100"
+                >Rp 36.000</span
+              >
+            </div>
+            <button
+              type="button"
+              onclick="addCustomCupToBag()"
+              class="flex-1 sm:flex-none px-7 py-3.5 rounded-xl bg-caramel-500 hover:bg-caramel-400 text-espresso-950 font-bold text-xs tracking-[0.14em] uppercase shadow-lg transition-all active:scale-[0.98]"
+            >
+              TAMBAH KE TAS PESANAN →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CART / ORDER BAG DRAWER                                               -->
+    <!-- ===================================================================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+      <div
+        onclick="closeCartDrawer()"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 h-full w-full max-w-md ml-auto bg-espresso-900 border-l border-cream-100/15 shadow-2xl p-6 sm:p-8 flex flex-col justify-between"
+      >
+        <div class="flex flex-col flex-1 overflow-hidden">
+          <div
+            class="flex items-center justify-between pb-5 border-b border-cream-100/10"
+          >
+            <div>
+              <span
+                class="text-[10px] font-semibold tracking-[0.22em] uppercase text-caramel-400"
+                >RINGKASAN PESANAN</span
+              >
+              <h3
+                class="text-editorial-serif text-2xl font-semibold text-cream-100"
+              >
+                Tas Pesanan
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="closeCartDrawer()"
+              aria-label="Tutup tas pesanan"
+              class="w-9 h-9 rounded-full border border-cream-100/20 flex items-center justify-center text-cream-100/75 hover:text-cream-100 hover:border-caramel-400 transition-colors"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div
+            id="cartItemsList"
+            class="mt-5 space-y-3 overflow-y-auto pr-1 flex-1"
+          ></div>
+        </div>
+
+        <div class="pt-5 border-t border-cream-100/10 space-y-3.5">
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Nama Pemesan</label
+            >
+            <input
+              id="customerOrderName"
+              type="text"
+              placeholder="Contoh: Nadia Kusuma"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-xs text-cream-100 focus:outline-none focus:border-caramel-400 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Metode Pembayaran</label
+            >
+            <div class="grid grid-cols-1 gap-2">
+              <label
+                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-caramel-500/15 border border-caramel-400/60 cursor-pointer"
+              >
+                <div class="flex items-center gap-2.5">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Cash (Tunai di Kasir)"
+                    checked
+                    class="accent-[#C49A6C]"
+                  />
+                  <div>
+                    <span class="block text-xs font-semibold text-cream-100"
+                      >Cash (Tunai)</span
+                    >
+                    <span class="block text-[10px] text-cream-100/60"
+                      >Bayar langsung di kasir saat pesanan disiapkan</span
+                    >
+                  </div>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-caramel-500/20 text-[10px] font-semibold uppercase tracking-wider text-caramel-300"
+                  >TUNAI</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.16em] text-cream-100/60"
+              >SUBTOTAL</span
+            >
+            <span
+              id="cartSubtotalText"
+              class="font-display text-2xl font-bold text-caramel-400"
+              >Rp 0</span
+            >
+          </div>
+
+          <button
+            type="button"
+            onclick="checkoutOrder()"
+            class="w-full py-3.5 rounded-xl bg-caramel-500 hover:bg-caramel-400 text-espresso-950 font-bold text-xs tracking-[0.18em] uppercase shadow-[0_10px_25px_rgba(196,154,108,0.25)] transition-all active:scale-[0.99]"
+          >
+            PESAN SEKARANG (CASH)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INCOMING ORDERS DATA MODAL                                            -->
+    <!-- ===================================================================== -->
+    <div
+      id="ordersDataModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        onclick="closeModal('ordersDataModal')"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-2xl bg-espresso-900 text-cream-100 rounded-2xl p-6 sm:p-8 shadow-2xl border border-cream-100/15 max-h-[88vh] flex flex-col"
+      >
+        <div
+          class="flex items-start justify-between gap-4 pb-4 border-b border-cream-100/10"
+        >
+          <div>
+            <span
+              class="text-[10px] font-semibold tracking-[0.22em] uppercase text-caramel-400"
+              >KHUSUS ADMIN · REKAP PESANAN</span
+            >
+            <h3
+              class="text-editorial-serif text-2xl sm:text-3xl font-semibold mt-1"
+            >
+              Data Pesanan Masuk
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="logoutAdmin()"
+              class="px-3 py-1.5 rounded-full border border-cream-100/20 text-[10px] font-semibold tracking-[0.14em] uppercase text-cream-100/70 hover:text-caramel-300 hover:border-caramel-400 transition-colors"
+            >
+              KELUAR ADMIN
+            </button>
+            <button
+              type="button"
+              onclick="closeModal('ordersDataModal')"
+              class="w-9 h-9 rounded-full border border-cream-100/20 flex items-center justify-center text-cream-100/75 hover:text-cream-100"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="ordersDataList"
+          class="mt-5 space-y-3 overflow-y-auto pr-1 flex-1"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FILOSOFI MODAL                                                        -->
+    <!-- ===================================================================== -->
+    <div
+      id="archivesModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        onclick="closeModal('archivesModal')"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-2xl bg-cream-100 text-espresso-900 rounded-2xl p-6 sm:p-10 shadow-2xl border border-espresso-900/15 max-h-[88vh] overflow-y-auto"
+      >
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <span
+              class="text-[10px] font-bold tracking-[0.22em] uppercase text-caramel-600"
+              >FILOSOFI ROASTERY · VOL. 04</span
+            >
+            <h3
+              class="text-editorial-serif text-3xl sm:text-4xl font-semibold mt-1"
+            >
+              Harmoni Tabrakan Rasa
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal('archivesModal')"
+            class="w-9 h-9 rounded-full border border-espresso-900/20 flex items-center justify-center text-espresso-900 hover:bg-espresso-900 hover:text-cream-100 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-5 text-sm text-espresso-800/85 leading-relaxed">
+          <div class="p-5 rounded-xl bg-cream-50 border border-espresso-900/10">
+            <div
+              class="text-[10px] font-bold tracking-[0.18em] uppercase text-caramel-600 mb-1"
+            >
+              LOT #014 · ACEH GAYO & TORAJA
+            </div>
+            <h4 class="font-display text-xl font-semibold mb-1.5">
+              Ekstraksi 93°C Bertemu Susu Dingin 4°C
+            </h4>
+            <p class="text-xs sm:text-sm text-espresso-800/75">
+              Ketika krema emas berdensitas tinggi bertabrakan seketika dengan
+              susu oat atau susu segar dingin, aroma volatil kopi terkunci dalam
+              pusaran marmer yang lembut tanpa menghilangkan karakter cokelat
+              gelap khas sangrai.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              class="p-4 rounded-xl bg-cream-50 border border-espresso-900/10"
+            >
+              <span
+                class="text-[10px] font-bold tracking-[0.16em] uppercase text-caramel-600"
+                >TEKANAN EKSTRAKSI</span
+              >
+              <p class="font-display text-2xl font-semibold mt-1">9.2 BAR</p>
+              <p class="text-xs text-espresso-800/70 mt-1">
+                Ekstraksi lambat 28 detik menghasilkan viskositas krema keemasan
+                yang kaya.
+              </p>
+            </div>
+            <div
+              class="p-4 rounded-xl bg-cream-50 border border-espresso-900/10"
+            >
+              <span
+                class="text-[10px] font-bold tracking-[0.16em] uppercase text-caramel-600"
+                >MASA ISTIRAHAT BIJI</span
+              >
+              <p class="font-display text-2xl font-semibold mt-1">14 HARI</p>
+              <p class="text-xs text-espresso-800/70 mt-1">
+                Proses degassing dalam silo kedap udara sebelum digiling segar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTACT MODAL                                                         -->
+    <!-- ===================================================================== -->
+    <div
+      id="contactModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        onclick="closeModal('contactModal')"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-lg bg-espresso-900 text-cream-100 rounded-2xl p-6 sm:p-9 shadow-2xl border border-cream-100/15"
+      >
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <span
+              class="text-[10px] font-semibold tracking-[0.22em] uppercase text-caramel-400"
+              >RUANG SEDUH UTAMA</span
+            >
+            <h3 class="text-editorial-serif text-3xl font-semibold mt-1">
+              Kontak & Kemitraan
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal('contactModal')"
+            class="w-9 h-9 rounded-full border border-cream-100/20 flex items-center justify-center text-cream-100/75 hover:text-cream-100"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form onsubmit="submitContactForm(event)" class="space-y-4">
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Nama Lengkap</label
+            >
+            <input
+              required
+              type="text"
+              placeholder="Raka Pratama"
+              class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-sm text-cream-100 focus:outline-none focus:border-caramel-400"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Alamat Email</label
+            >
+            <input
+              required
+              type="email"
+              placeholder="raka@studio.id"
+              class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-sm text-cream-100 focus:outline-none focus:border-caramel-400"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Pesan / Kebutuhan</label
+            >
+            <textarea
+              required
+              rows="3"
+              placeholder="Sesi cupping privat, biji kopi sangrai khusus, atau layanan bar acara..."
+              class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-sm text-cream-100 focus:outline-none focus:border-caramel-400"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-caramel-500 hover:bg-caramel-400 text-espresso-950 font-bold text-xs tracking-[0.18em] uppercase transition-all"
+          >
+            KIRIM PESAN →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SIGN IN MODAL                                                         -->
+    <!-- ===================================================================== -->
+    <div
+      id="signInModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        onclick="closeModal('signInModal')"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-md bg-espresso-900 text-cream-100 rounded-2xl p-6 sm:p-9 shadow-2xl border border-cream-100/15"
+      >
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <span
+              class="text-[10px] font-semibold tracking-[0.22em] uppercase text-caramel-400"
+              >KLUB ANGGOTA & ADMIN</span
+            >
+            <h3 class="text-editorial-serif text-3xl font-semibold mt-1">
+              Masuk Akun
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal('signInModal')"
+            class="w-9 h-9 rounded-full border border-cream-100/20 flex items-center justify-center text-cream-100/75 hover:text-cream-100"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p class="text-xs text-cream-100/60 mb-4 leading-relaxed">
+          Masuk sebagai
+          <span class="text-caramel-300 font-medium">admin@mariacoffee.id</span>
+          untuk membuka rekap data pesanan masuk.
+        </p>
+
+        <form onsubmit="submitSignIn(event)" class="space-y-4">
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Email Anggota / Admin</label
+            >
+            <input
+              id="signInEmail"
+              required
+              type="email"
+              placeholder="admin@mariacoffee.id"
+              class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-sm text-cream-100 focus:outline-none focus:border-caramel-400"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] tracking-[0.18em] uppercase text-cream-100/60 mb-1.5"
+              >Kata Sandi</label
+            >
+            <input
+              id="signInPassword"
+              required
+              type="password"
+              placeholder="••••••••"
+              class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-cream-100/15 text-sm text-cream-100 focus:outline-none focus:border-caramel-400"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-caramel-500 hover:bg-caramel-400 text-espresso-950 font-bold text-xs tracking-[0.18em] uppercase transition-all"
+          >
+            MASUK KE AKUN
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE NAVIGATION DRAWER                                              -->
+    <!-- ===================================================================== -->
+    <div id="mobileMenuDrawer" class="fixed inset-0 z-50 hidden">
+      <div
+        onclick="toggleMobileMenu()"
+        class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 h-full w-full max-w-xs ml-auto bg-espresso-900 border-l border-cream-100/15 p-8 flex flex-col justify-between"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-10">
+            <span
+              class="font-display text-lg font-semibold leading-none text-cream-100"
+              >MARIA<br />COFFEE</span
+            >
+            <button
+              type="button"
+              onclick="toggleMobileMenu()"
+              class="w-9 h-9 rounded-full border border-cream-100/20 flex items-center justify-center text-cream-100"
+            >
+              ✕
+            </button>
+          </div>
+
+          <nav class="flex flex-col gap-5 text-2xl font-display text-cream-100">
+            <a
+              href="#hero"
+              onclick="toggleMobileMenu()"
+              class="hover:text-caramel-400 transition-colors"
+              >Beranda</a
+            >
+            <a
+              href="#pick-your-collision"
+              onclick="toggleMobileMenu()"
+              class="hover:text-caramel-400 transition-colors"
+              >Pilih Kolisi Anda</a
+            >
+            <button
+              type="button"
+              onclick="
+                toggleMobileMenu();
+                openCustomizer('collision');
+              "
+              class="text-left hover:text-caramel-400 transition-colors"
+            >
+              Studio Racik Gelas
+            </button>
+            <button
+              type="button"
+              onclick="
+                toggleMobileMenu();
+                openModal('archivesModal');
+              "
+              class="text-left hover:text-caramel-400 transition-colors"
+            >
+              Filosofi
+            </button>
+            <button
+              type="button"
+              onclick="
+                toggleMobileMenu();
+                openModal('contactModal');
+              "
+              class="text-left hover:text-caramel-400 transition-colors"
+            >
+              Kontak
+            </button>
+          </nav>
+        </div>
+
+        <div
+          class="pt-6 border-t border-cream-100/10 text-xs text-cream-100/60 space-y-2"
+        >
+          <p>Buka Setiap Hari · 07.00 – 22.00 WIB</p>
+          <p class="text-caramel-400">halo@mariacoffee.id</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION                                                    -->
+    <!-- ===================================================================== -->
+    <div
+      id="toastBanner"
+      class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-espresso-950 text-cream-100 border border-caramel-500/50 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-caramel-400"></span>
+      <span id="toastMessage" class="text-xs font-medium tracking-wide"
+        >Ditambahkan ke tas pesanan Anda.</span
+      >
+    </div>
+
+    <script>
+      (function () {
+        function formatRupiah(amount) {
+          return "Rp " + amount.toLocaleString("id-ID");
+        }
+
+        const DRINKS_CATALOG = {
+          espresso: {
+            key: "espresso",
+            title: "THE ESPRESSO",
+            customTitle: "Espreso Murni",
+            basePrice: 28000,
+            defaultMilk: "Tanpa Susu",
+            defaultIce: "Tanpa Es",
+            defaultDrizzle: "Saus Karamel Asin",
+            desc: "Double Shot Murni • Krema Emas • Karamel",
+          },
+          collision: {
+            key: "collision",
+            title: "THE COLLISION",
+            customTitle: "Kolisi Signature",
+            basePrice: 36000,
+            defaultMilk: "Susu Segar Full Cream",
+            defaultIce: "Es Normal",
+            defaultDrizzle: "Saus Karamel Asin",
+            desc: "Pusaran Espreso & Susu Dingin • Signature",
+          },
+          latte: {
+            key: "latte",
+            title: "THE ICED LATTE",
+            customTitle: "Iced Latte",
+            basePrice: 38000,
+            defaultMilk: "Susu Oat Barista",
+            defaultIce: "Es Normal",
+            defaultDrizzle: "Gula Aren Organik",
+            desc: "Susu Oat Dingin • Es Kristal • Biji Sangrai",
+          },
+        };
+
+        let customizerState = {
+          base: "collision",
+          roast: "Dark Roast Sumatra",
+          milk: "Susu Segar Full Cream",
+          drizzle: "Saus Karamel Asin",
+          ice: "Es Normal",
+        };
+
+        let cartItems = [];
+        let incomingOrders = [];
+        let isAdminLoggedIn = false;
+        const ADMIN_CREDENTIALS = {
+          email: "admin@mariacoffee.id",
+          passcode: "maria2026",
+        };
+        let scrollProgress = 0;
+        let targetProgress = 0;
+        let isAutoPlaying = true;
+        let userHasScrolled = false;
+        let currentActiveStageKey = "espresso";
+        let animTime = 0;
+        let heroAnimFrameId = null;
+
+        function drawCoffeeBean(ctx, x, y, scale, angle, alpha = 1) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(scale, scale);
+
+          ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 8;
+
+          // Badan biji kopi 3D dengan pencahayaan studio hangat
+          const grad = ctx.createRadialGradient(-5.5, -6.5, 1.2, 0, 0, 19);
+          grad.addColorStop(0, "#9E623B");
+          grad.addColorStop(0.28, "#66381C");
+          grad.addColorStop(0.68, "#2E160A");
+          grad.addColorStop(1, "#100602");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 15, 10.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          // Rim light tepi bawah biji kopi
+          ctx.strokeStyle = "rgba(235, 196, 152, 0.22)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 14.3, 9.7, 0, 0.2, Math.PI - 0.2);
+          ctx.stroke();
+
+          // Kilau minyak alami biji kopi sangrai
+          const oilSheen = ctx.createLinearGradient(-10, -8, 6, 4);
+          oilSheen.addColorStop(0, "rgba(255, 238, 214, 0.44)");
+          oilSheen.addColorStop(1, "rgba(255, 238, 214, 0)");
+          ctx.fillStyle = oilSheen;
+          ctx.beginPath();
+          ctx.ellipse(-2.2, -3.5, 9.8, 4.3, -0.18, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lekukan belahan tengah biji kopi (center cut)
+          ctx.strokeStyle = "#090301";
+          ctx.lineWidth = 2.3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-11, 0.5);
+          ctx.bezierCurveTo(-4.2, -3.8, 4.2, 3.8, 11, -0.5);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(236, 205, 168, 0.30)";
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(-10, 1.5);
+          ctx.bezierCurveTo(-3.8, -2.4, 3.8, 4.6, 10, 0.8);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function drawWarmSteam(ctx, t, alpha = 0.34) {
+          ctx.save();
+          for (let i = 0; i < 3; i++) {
+            const phase = t * 1.35 + i * 2.1;
+            const xOffset = (i - 1) * 23;
+            const drift = Math.sin(phase) * 12;
+            const grad = ctx.createLinearGradient(0, -46, 0, -155);
+            grad.addColorStop(0, `rgba(252, 246, 238, ${alpha})`);
+            grad.addColorStop(0.5, `rgba(232, 202, 166, ${alpha * 0.48})`);
+            grad.addColorStop(1, "rgba(252, 246, 238, 0)");
+
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 8 - i * 1.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(xOffset, -48);
+            ctx.bezierCurveTo(
+              xOffset + drift,
+              -84,
+              xOffset - drift,
+              -118,
+              xOffset + drift * 0.55,
+              -155,
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function renderEspressoScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          // Pencahayaan studio hangat & refleksi meja gelap
+          const tableGlow = ctx.createRadialGradient(0, 96, 8, 0, 96, 225);
+          tableGlow.addColorStop(0, "rgba(226, 178, 122, 0.34)");
+          tableGlow.addColorStop(0.5, "rgba(116, 66, 32, 0.16)");
+          tableGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = tableGlow;
+          ctx.beginPath();
+          ctx.ellipse(0, 99, 225, 56, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bayangan lembut lepek di atas meja
+          ctx.fillStyle = "rgba(5, 2, 1, 0.72)";
+          ctx.beginPath();
+          ctx.ellipse(0, 97, 134, 21, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Piringan kaca tebal (saucer) dengan efek refraksi tepi
+          const saucerGrad = ctx.createLinearGradient(-142, 80, 142, 110);
+          saucerGrad.addColorStop(0, "rgba(255, 248, 238, 0.14)");
+          saucerGrad.addColorStop(0.28, "rgba(232, 196, 152, 0.34)");
+          saucerGrad.addColorStop(0.72, "rgba(182, 132, 82, 0.24)");
+          saucerGrad.addColorStop(1, "rgba(255, 248, 238, 0.16)");
+          ctx.fillStyle = saucerGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 93, 142, 24, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 250, 242, 0.42)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Cekungan dalam lepek & bayangan kontak cangkir
+          ctx.fillStyle = "rgba(10, 4, 2, 0.68)";
+          ctx.beginPath();
+          ctx.ellipse(0, 91, 68, 11.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Saus karamel kental mengilap di atas lepek
+          ctx.strokeStyle = "rgba(218, 150, 68, 0.88)";
+          ctx.lineWidth = 3.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-104, 93);
+          ctx.bezierCurveTo(-76, 83, -56, 103, -30, 96);
+          ctx.moveTo(46, 97);
+          ctx.bezierCurveTo(72, 85, 90, 102, 110, 92);
+          ctx.stroke();
+
+          // Gagang cangkir kaca tebal dengan pantulan spekular
+          ctx.strokeStyle = "rgba(255, 248, 240, 0.38)";
+          ctx.lineWidth = 12.5;
+          ctx.beginPath();
+          ctx.arc(76, 15, 34, -Math.PI * 0.44, Math.PI * 0.44);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(236, 205, 168, 0.42)";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          // Isi cairan espreso pekat di dalam cangkir kaca ganda
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-72, -43);
+          ctx.lineTo(72, -43);
+          ctx.bezierCurveTo(70, 40, 50, 80, 0, 82);
+          ctx.bezierCurveTo(-50, 80, -70, 40, -72, -43);
+          ctx.closePath();
+          ctx.clip();
+
+          const coffeeGrad = ctx.createRadialGradient(-18, -6, 6, 0, 26, 98);
+          coffeeGrad.addColorStop(0, "#844B24");
+          coffeeGrad.addColorStop(0.32, "#3E1D0C");
+          coffeeGrad.addColorStop(0.75, "#1B0B04");
+          coffeeGrad.addColorStop(1, "#090301");
+          ctx.fillStyle = coffeeGrad;
+          ctx.fillRect(-80, -50, 160, 140);
+
+          // Lapisan krema keemasan tebal dengan tekstur tiger-striping
+          const cremaGrad = ctx.createLinearGradient(-72, -44, 72, -16);
+          cremaGrad.addColorStop(0, "#9E612B");
+          cremaGrad.addColorStop(0.3, "#EAB978");
+          cremaGrad.addColorStop(0.66, "#D1934C");
+          cremaGrad.addColorStop(1, "#824B1D");
+          ctx.fillStyle = cremaGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, -34, 73, 18.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pola tiger-striping khas ekstraksi espreso segar
+          ctx.fillStyle = "rgba(64, 28, 10, 0.42)";
+          ctx.beginPath();
+          ctx.ellipse(-22, -35, 24, 5, 0.12, 0, Math.PI * 2);
+          ctx.ellipse(21, -32, 20, 4.4, -0.14, 0, Math.PI * 2);
+          ctx.ellipse(-4, -28, 15, 3.2, 0.05, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mikro-gelembung krema keemasan
+          ctx.fillStyle = "rgba(255, 243, 218, 0.45)";
+          [
+            [-34, -33, 1.6],
+            [-12, -38, 1.3],
+            [14, -36, 1.7],
+            [36, -31, 1.4],
+            [2, -29, 1.5],
+            [-24, -29, 1.2],
+            [26, -37, 1.2],
+          ].forEach(([bx, by, br]) => {
+            ctx.beginPath();
+            ctx.arc(bx, by, br, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+
+          // Dinding kaca tebal ganda (double-walled glass) dengan refraksi & rim light
+          ctx.strokeStyle = "rgba(255, 250, 244, 0.50)";
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(-78, -46);
+          ctx.lineTo(78, -46);
+          ctx.bezierCurveTo(76, 46, 54, 88, 0, 90);
+          ctx.bezierCurveTo(-54, 88, -76, 46, -78, -46);
+          ctx.closePath();
+          ctx.stroke();
+
+          // Bibir atas cangkir kaca
+          ctx.strokeStyle = "rgba(255, 253, 248, 0.68)";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(0, -46, 78, 12, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Kilau spekular kaca kiri & kanan
+          const glassHighlight = ctx.createLinearGradient(-64, -36, -42, 65);
+          glassHighlight.addColorStop(0, "rgba(255, 255, 255, 0.42)");
+          glassHighlight.addColorStop(0.5, "rgba(255, 248, 238, 0.14)");
+          glassHighlight.addColorStop(1, "rgba(255, 255, 255, 0.02)");
+          ctx.fillStyle = glassHighlight;
+          ctx.beginPath();
+          ctx.ellipse(-54, 14, 7.5, 48, -0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 248, 238, 0.18)";
+          ctx.beginPath();
+          ctx.ellipse(57, 16, 4.5, 42, 0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Uap hangat naik perlahan
+          drawWarmSteam(ctx, t, 0.32);
+
+          const bob1 = Math.sin(t * 2.1) * 6;
+          const bob2 = Math.cos(t * 1.8) * 7;
+          const bob3 = Math.sin(t * 2.4 + 1.2) * 5;
+          drawCoffeeBean(
+            ctx,
+            -112,
+            10 + bob1,
+            1.08,
+            -0.45 + Math.sin(t) * 0.08,
+          );
+          drawCoffeeBean(ctx, 118, 22 + bob2, 0.95, 0.62 + Math.cos(t) * 0.08);
+          drawCoffeeBean(ctx, -84, 98 + bob3 * 0.3, 0.88, 0.3);
+          drawCoffeeBean(ctx, 22, 104, 0.86, -0.22);
+
+          ctx.restore();
+        }
+
+        function renderCollisionScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          // Cahaya studio hangat di balik tumbukan susu & espreso
+          const burstGlow = ctx.createRadialGradient(0, 10, 15, 0, 10, 225);
+          burstGlow.addColorStop(0, "rgba(235, 204, 166, 0.34)");
+          burstGlow.addColorStop(0.55, "rgba(166, 110, 56, 0.15)");
+          burstGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = burstGlow;
+          ctx.beginPath();
+          ctx.arc(0, 10, 225, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Aliran susu dingin bertekstur sutra yang menuang dari atas
+          const streamWobble = Math.sin(t * 6) * 3;
+          const milkStreamGrad = ctx.createLinearGradient(-24, -210, 24, 24);
+          milkStreamGrad.addColorStop(0, "rgba(255, 253, 249, 0.12)");
+          milkStreamGrad.addColorStop(0.25, "#FFFDF9");
+          milkStreamGrad.addColorStop(0.68, "#F5EBDC");
+          milkStreamGrad.addColorStop(1, "#DFC19C");
+
+          ctx.fillStyle = milkStreamGrad;
+          ctx.beginPath();
+          ctx.moveTo(-25 + streamWobble * 0.4, -210);
+          ctx.bezierCurveTo(-18, -110, -14 + streamWobble, -30, -30, 28);
+          ctx.lineTo(30, 28);
+          ctx.bezierCurveTo(
+            14 + streamWobble,
+            -30,
+            18,
+            -110,
+            25 + streamWobble * 0.4,
+            -210,
+          );
+          ctx.closePath();
+          ctx.fill();
+
+          // Kilau cahaya pada aliran susu
+          ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.beginPath();
+          ctx.ellipse(
+            -6 + streamWobble * 0.5,
+            -75,
+            5,
+            85,
+            0.03,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+
+          // Pusaran marmer espreso & susu di dalam mangkuk tumbukan
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-94, 16);
+          ctx.bezierCurveTo(-88, 88, -44, 130, 0, 138);
+          ctx.bezierCurveTo(44, 130, 88, 88, 94, 16);
+          ctx.closePath();
+          ctx.clip();
+
+          const vortexGrad = ctx.createRadialGradient(-12, 48, 10, 0, 62, 108);
+          vortexGrad.addColorStop(0, "#FCF6EE");
+          vortexGrad.addColorStop(0.3, "#CE9862");
+          vortexGrad.addColorStop(0.65, "#5E3115");
+          vortexGrad.addColorStop(1, "#180B04");
+          ctx.fillStyle = vortexGrad;
+          ctx.fillRect(-102, 10, 204, 138);
+
+          for (let i = 0; i < 6; i++) {
+            const wave = Math.sin(t * 3 + i * 1.3) * 11;
+            ctx.strokeStyle =
+              i % 2 === 0
+                ? "rgba(255, 250, 242, 0.78)"
+                : "rgba(42, 18, 8, 0.72)";
+            ctx.lineWidth = 11.5 - i * 1.3;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-80 + i * 13, 22 + i * 13);
+            ctx.bezierCurveTo(
+              -22 + wave,
+              45 + i * 11,
+              26 - wave,
+              72 + i * 9,
+              70 - i * 11,
+              96 + i * 5,
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Mahkota percikan susu & krema (crown splash)
+          const splashLift = Math.sin(t * 4) * 5;
+          const crownGrad = ctx.createLinearGradient(0, -56, 0, 44);
+          crownGrad.addColorStop(0, "#FFFFFF");
+          crownGrad.addColorStop(0.5, "#F2E5D4");
+          crownGrad.addColorStop(1, "#B67D46");
+
+          ctx.fillStyle = crownGrad;
+          ctx.beginPath();
+          ctx.moveTo(-128, -28 - splashLift);
+          ctx.bezierCurveTo(-106, 8, -74, 18, -32, 16);
+          ctx.bezierCurveTo(
+            -18,
+            -16,
+            -8,
+            -46 + splashLift,
+            0,
+            -50 + splashLift,
+          );
+          ctx.bezierCurveTo(8, -46 + splashLift, 18, -16, 32, 16);
+          ctx.bezierCurveTo(74, 18, 106, 8, 128, -28 - splashLift);
+          ctx.bezierCurveTo(108, 28, 68, 46, 0, 46);
+          ctx.bezierCurveTo(-68, 46, -108, 28, -128, -28 - splashLift);
+          ctx.closePath();
+          ctx.fill();
+
+          // Tetesan percikan susu & karamel melayang di udara
+          const droplets = [
+            { x: -142, y: -40 - splashLift, r: 5.8, c: "#FFFDF9" },
+            { x: -114, y: -60 + splashLift, r: 4.0, c: "#D89E60" },
+            { x: 140, y: -36 - splashLift, r: 6.2, c: "#FFFDF9" },
+            { x: 116, y: -62 + splashLift, r: 4.2, c: "#C68B4E" },
+            { x: -66, y: -48 - splashLift * 0.7, r: 3.8, c: "#FFFFFF" },
+            { x: 70, y: -46 + splashLift * 0.7, r: 3.8, c: "#FFFFFF" },
+            { x: -92, y: -74 - splashLift * 0.5, r: 2.6, c: "#F5E8D6" },
+            { x: 96, y: -70 + splashLift * 0.5, r: 2.6, c: "#F5E8D6" },
+          ];
+          droplets.forEach((d) => {
+            ctx.fillStyle = d.c;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          drawCoffeeBean(ctx, -134, 18 + Math.sin(t * 2.5) * 6, 0.96, -0.7);
+          drawCoffeeBean(ctx, 136, 14 + Math.cos(t * 2.3) * 6, 0.94, 0.8);
+
+          ctx.restore();
+        }
+
+        function drawWarmSteam(ctx, t, alpha = 0.35) {
+          ctx.save();
+          for (let i = 0; i < 3; i++) {
+            const phase = t * 1.4 + i * 2.1;
+            const xOffset = (i - 1) * 24;
+            const drift = Math.sin(phase) * 11;
+            const grad = ctx.createLinearGradient(0, -48, 0, -145);
+            grad.addColorStop(0, `rgba(250, 243, 234, ${alpha})`);
+            grad.addColorStop(0.55, `rgba(226, 195, 155, ${alpha * 0.45})`);
+            grad.addColorStop(1, "rgba(250, 243, 234, 0)");
+
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 7 - i * 1.2;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(xOffset, -50);
+            ctx.bezierCurveTo(
+              xOffset + drift,
+              -82,
+              xOffset - drift,
+              -114,
+              xOffset + drift * 0.5,
+              -145,
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function renderEspressoScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          // Cahaya studio hangat di bawah piringan
+          const tableGlow = ctx.createRadialGradient(0, 96, 8, 0, 96, 210);
+          tableGlow.addColorStop(0, "rgba(218, 172, 118, 0.32)");
+          tableGlow.addColorStop(0.55, "rgba(112, 64, 32, 0.14)");
+          tableGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = tableGlow;
+          ctx.beginPath();
+          ctx.ellipse(0, 98, 210, 52, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bayangan kontak gelas di atas lepek
+          ctx.fillStyle = "rgba(8, 3, 1, 0.65)";
+          ctx.beginPath();
+          ctx.ellipse(0, 91, 66, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Piringan kaca (saucer) dengan efek refraksi tepi
+          const saucerGrad = ctx.createLinearGradient(-140, 82, 140, 108);
+          saucerGrad.addColorStop(0, "rgba(255, 246, 235, 0.12)");
+          saucerGrad.addColorStop(0.3, "rgba(226, 190, 146, 0.30)");
+          saucerGrad.addColorStop(0.7, "rgba(182, 134, 84, 0.22)");
+          saucerGrad.addColorStop(1, "rgba(255, 246, 235, 0.14)");
+          ctx.fillStyle = saucerGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 93, 140, 23, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 248, 238, 0.34)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Saus karamel artistik di atas lepek
+          ctx.strokeStyle = "rgba(218, 152, 74, 0.85)";
+          ctx.lineWidth = 3.4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-102, 93);
+          ctx.bezierCurveTo(-74, 84, -55, 103, -30, 96);
+          ctx.moveTo(46, 97);
+          ctx.bezierCurveTo(70, 86, 88, 102, 108, 92);
+          ctx.stroke();
+
+          // Gagang cangkir kaca tebal dengan kilau tepi
+          ctx.strokeStyle = "rgba(255, 248, 240, 0.34)";
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.arc(76, 15, 34, -Math.PI * 0.44, Math.PI * 0.44);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(226, 195, 155, 0.32)";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          // Isi cairan espreso di dalam cangkir
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-74, -44);
+          ctx.lineTo(74, -44);
+          ctx.bezierCurveTo(72, 42, 52, 82, 0, 84);
+          ctx.bezierCurveTo(-52, 82, -72, 42, -74, -44);
+          ctx.closePath();
+          ctx.clip();
+
+          const coffeeGrad = ctx.createRadialGradient(-16, -8, 6, 0, 26, 98);
+          coffeeGrad.addColorStop(0, "#784421");
+          coffeeGrad.addColorStop(0.35, "#3A1C0C");
+          coffeeGrad.addColorStop(0.78, "#1A0B04");
+          coffeeGrad.addColorStop(1, "#0B0402");
+          ctx.fillStyle = coffeeGrad;
+          ctx.fillRect(-80, -50, 160, 140);
+
+          // Lapisan krema keemasan bertekstur
+          const cremaGrad = ctx.createLinearGradient(-74, -44, 74, -18);
+          cremaGrad.addColorStop(0, "#9E632E");
+          cremaGrad.addColorStop(0.32, "#E6B574");
+          cremaGrad.addColorStop(0.66, "#CF934E");
+          cremaGrad.addColorStop(1, "#864F20");
+          ctx.fillStyle = cremaGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, -34, 75, 18, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Corak tiger-striping & gelembung halus pada krema
+          ctx.fillStyle = "rgba(68, 32, 12, 0.38)";
+          ctx.beginPath();
+          ctx.ellipse(-20, -35, 22, 4.8, 0.12, 0, Math.PI * 2);
+          ctx.ellipse(22, -32, 19, 4.2, -0.14, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 240, 214, 0.35)";
+          [
+            [-32, -33, 1.5],
+            [-10, -38, 1.2],
+            [14, -36, 1.6],
+            [34, -31, 1.3],
+            [2, -29, 1.4],
+          ].forEach(([bx, by, br]) => {
+            ctx.beginPath();
+            ctx.arc(bx, by, br, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+
+          // Dinding kaca tebal cangkir & refleksi cahaya
+          ctx.strokeStyle = "rgba(255, 248, 240, 0.42)";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-78, -46);
+          ctx.lineTo(78, -46);
+          ctx.bezierCurveTo(76, 46, 54, 88, 0, 90);
+          ctx.bezierCurveTo(-54, 88, -76, 46, -78, -46);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(255, 252, 245, 0.56)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, -46, 78, 12, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Kilau spekular vertikal kiri & kanan
+          const glassHighlight = ctx.createLinearGradient(-64, -36, -42, 65);
+          glassHighlight.addColorStop(0, "rgba(255, 255, 255, 0.36)");
+          glassHighlight.addColorStop(1, "rgba(255, 255, 255, 0.02)");
+          ctx.fillStyle = glassHighlight;
+          ctx.beginPath();
+          ctx.ellipse(-53, 14, 7.5, 48, -0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 248, 238, 0.14)";
+          ctx.beginPath();
+          ctx.ellipse(56, 16, 4.5, 42, 0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Uap hangat naik perlahan
+          drawWarmSteam(ctx, t, 0.28);
+
+          const bob1 = Math.sin(t * 2.1) * 6;
+          const bob2 = Math.cos(t * 1.8) * 7;
+          const bob3 = Math.sin(t * 2.4 + 1.2) * 5;
+          drawCoffeeBean(
+            ctx,
+            -110,
+            10 + bob1,
+            1.06,
+            -0.45 + Math.sin(t) * 0.08,
+          );
+          drawCoffeeBean(ctx, 118, 22 + bob2, 0.94, 0.62 + Math.cos(t) * 0.08);
+          drawCoffeeBean(ctx, -84, 98 + bob3 * 0.3, 0.88, 0.3);
+          drawCoffeeBean(ctx, 22, 104, 0.85, -0.22);
+
+          ctx.restore();
+        }
+
+        function renderEspressoScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          const tableGlow = ctx.createRadialGradient(0, 95, 10, 0, 95, 190);
+          tableGlow.addColorStop(0, "rgba(196, 154, 108, 0.25)");
+          tableGlow.addColorStop(0.6, "rgba(92, 54, 28, 0.08)");
+          tableGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = tableGlow;
+          ctx.beginPath();
+          ctx.ellipse(0, 98, 190, 46, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const saucerGrad = ctx.createLinearGradient(-135, 82, 135, 106);
+          saucerGrad.addColorStop(0, "rgba(255, 244, 230, 0.14)");
+          saucerGrad.addColorStop(0.5, "rgba(212, 175, 131, 0.26)");
+          saucerGrad.addColorStop(1, "rgba(255, 244, 230, 0.12)");
+          ctx.fillStyle = saucerGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 92, 136, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(243, 236, 228, 0.25)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(212, 148, 72, 0.78)";
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-98, 92);
+          ctx.bezierCurveTo(-72, 84, -55, 102, -32, 95);
+          ctx.moveTo(45, 96);
+          ctx.bezierCurveTo(68, 86, 86, 101, 106, 91);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(243, 236, 228, 0.28)";
+          ctx.lineWidth = 11;
+          ctx.beginPath();
+          ctx.arc(76, 15, 34, -Math.PI * 0.44, Math.PI * 0.44);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(212, 175, 131, 0.22)";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-74, -44);
+          ctx.lineTo(74, -44);
+          ctx.bezierCurveTo(72, 42, 52, 82, 0, 84);
+          ctx.bezierCurveTo(-52, 82, -72, 42, -74, -44);
+          ctx.closePath();
+          ctx.clip();
+
+          const coffeeGrad = ctx.createLinearGradient(0, -44, 0, 84);
+          coffeeGrad.addColorStop(0, "#593319");
+          coffeeGrad.addColorStop(0.22, "#281308");
+          coffeeGrad.addColorStop(1, "#0F0603");
+          ctx.fillStyle = coffeeGrad;
+          ctx.fillRect(-80, -50, 160, 140);
+
+          const cremaGrad = ctx.createLinearGradient(-74, -44, 74, -18);
+          cremaGrad.addColorStop(0, "#A86E38");
+          cremaGrad.addColorStop(0.35, "#DFAC6B");
+          cremaGrad.addColorStop(0.68, "#C88D4B");
+          cremaGrad.addColorStop(1, "#8C5626");
+          ctx.fillStyle = cremaGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, -34, 75, 18, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(72, 36, 14, 0.35)";
+          ctx.beginPath();
+          ctx.ellipse(-18, -35, 22, 5, 0.1, 0, Math.PI * 2);
+          ctx.ellipse(22, -32, 18, 4, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+
+          ctx.strokeStyle = "rgba(243, 236, 228, 0.34)";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-78, -46);
+          ctx.lineTo(78, -46);
+          ctx.bezierCurveTo(76, 46, 54, 88, 0, 90);
+          ctx.bezierCurveTo(-54, 88, -76, 46, -78, -46);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(255, 248, 238, 0.45)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.ellipse(0, -46, 78, 12, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const glassHighlight = ctx.createLinearGradient(-64, -36, -42, 65);
+          glassHighlight.addColorStop(0, "rgba(255, 255, 255, 0.28)");
+          glassHighlight.addColorStop(1, "rgba(255, 255, 255, 0.02)");
+          ctx.fillStyle = glassHighlight;
+          ctx.beginPath();
+          ctx.ellipse(-52, 14, 8, 48, -0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          const bob1 = Math.sin(t * 2.1) * 6;
+          const bob2 = Math.cos(t * 1.8) * 7;
+          const bob3 = Math.sin(t * 2.4 + 1.2) * 5;
+          drawCoffeeBean(
+            ctx,
+            -108,
+            10 + bob1,
+            1.05,
+            -0.45 + Math.sin(t) * 0.08,
+          );
+          drawCoffeeBean(ctx, 118, 22 + bob2, 0.92, 0.62 + Math.cos(t) * 0.08);
+          drawCoffeeBean(ctx, -84, 98 + bob3 * 0.3, 0.86, 0.3);
+          drawCoffeeBean(ctx, 22, 104, 0.84, -0.22);
+
+          ctx.restore();
+        }
+
+        function renderCollisionScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          const burstGlow = ctx.createRadialGradient(0, 10, 15, 0, 10, 210);
+          burstGlow.addColorStop(0, "rgba(226, 195, 155, 0.28)");
+          burstGlow.addColorStop(0.55, "rgba(166, 110, 56, 0.12)");
+          burstGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = burstGlow;
+          ctx.beginPath();
+          ctx.arc(0, 10, 210, 0, Math.PI * 2);
+          ctx.fill();
+
+          const streamWobble = Math.sin(t * 6) * 3;
+          const milkStreamGrad = ctx.createLinearGradient(-22, -210, 22, 20);
+          milkStreamGrad.addColorStop(0, "rgba(255, 252, 247, 0.15)");
+          milkStreamGrad.addColorStop(0.25, "#FAF5EE");
+          milkStreamGrad.addColorStop(0.7, "#F2E7D8");
+          milkStreamGrad.addColorStop(1, "#DFC3A0");
+
+          ctx.fillStyle = milkStreamGrad;
+          ctx.beginPath();
+          ctx.moveTo(-24 + streamWobble * 0.4, -210);
+          ctx.bezierCurveTo(-18, -110, -14 + streamWobble, -30, -28, 26);
+          ctx.lineTo(28, 26);
+          ctx.bezierCurveTo(
+            14 + streamWobble,
+            -30,
+            18,
+            -110,
+            24 + streamWobble * 0.4,
+            -210,
+          );
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-92, 16);
+          ctx.bezierCurveTo(-86, 86, -42, 128, 0, 136);
+          ctx.bezierCurveTo(42, 128, 86, 86, 92, 16);
+          ctx.closePath();
+          ctx.clip();
+
+          const vortexGrad = ctx.createRadialGradient(-12, 48, 10, 0, 62, 105);
+          vortexGrad.addColorStop(0, "#F7EFE6");
+          vortexGrad.addColorStop(0.32, "#C89460");
+          vortexGrad.addColorStop(0.65, "#5C3116");
+          vortexGrad.addColorStop(1, "#1C0D06");
+          ctx.fillStyle = vortexGrad;
+          ctx.fillRect(-100, 10, 200, 135);
+
+          for (let i = 0; i < 5; i++) {
+            const wave = Math.sin(t * 3 + i * 1.3) * 10;
+            ctx.strokeStyle =
+              i % 2 === 0
+                ? "rgba(250, 243, 234, 0.72)"
+                : "rgba(46, 22, 10, 0.68)";
+            ctx.lineWidth = 11 - i * 1.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-78 + i * 14, 24 + i * 14);
+            ctx.bezierCurveTo(
+              -20 + wave,
+              45 + i * 12,
+              25 - wave,
+              72 + i * 10,
+              68 - i * 12,
+              95 + i * 6,
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          const splashLift = Math.sin(t * 4) * 5;
+          const crownGrad = ctx.createLinearGradient(0, -52, 0, 42);
+          crownGrad.addColorStop(0, "#FFFDF9");
+          crownGrad.addColorStop(0.55, "#EFE2D1");
+          crownGrad.addColorStop(1, "#B8804A");
+
+          ctx.fillStyle = crownGrad;
+          ctx.beginPath();
+          ctx.moveTo(-125, -26 - splashLift);
+          ctx.bezierCurveTo(-105, 8, -72, 18, -32, 16);
+          ctx.bezierCurveTo(
+            -18,
+            -14,
+            -8,
+            -42 + splashLift,
+            0,
+            -46 + splashLift,
+          );
+          ctx.bezierCurveTo(8, -42 + splashLift, 18, -14, 32, 16);
+          ctx.bezierCurveTo(72, 18, 105, 8, 125, -26 - splashLift);
+          ctx.bezierCurveTo(106, 26, 68, 44, 0, 44);
+          ctx.bezierCurveTo(-68, 44, -106, 26, -125, -26 - splashLift);
+          ctx.closePath();
+          ctx.fill();
+
+          const droplets = [
+            { x: -138, y: -38 - splashLift, r: 5.5, c: "#FAF3EA" },
+            { x: -112, y: -56 + splashLift, r: 3.8, c: "#D49B5E" },
+            { x: 136, y: -34 - splashLift, r: 6.0, c: "#FAF3EA" },
+            { x: 114, y: -58 + splashLift, r: 4.0, c: "#C48A4E" },
+            { x: -64, y: -44 - splashLift * 0.7, r: 3.5, c: "#FFFDF9" },
+            { x: 68, y: -42 + splashLift * 0.7, r: 3.5, c: "#FFFDF9" },
+          ];
+          droplets.forEach((d) => {
+            ctx.fillStyle = d.c;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          drawCoffeeBean(ctx, -132, 18 + Math.sin(t * 2.5) * 6, 0.92, -0.7);
+          drawCoffeeBean(ctx, 134, 14 + Math.cos(t * 2.3) * 6, 0.9, 0.8);
+
+          ctx.restore();
+        }
+
+        function renderIcedLatteScene(ctx, cx, cy, scale, t, intensity = 1) {
+          ctx.save();
+          ctx.globalAlpha = intensity;
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          const floorGlow = ctx.createRadialGradient(0, 134, 8, 0, 134, 175);
+          floorGlow.addColorStop(0, "rgba(222, 184, 138, 0.28)");
+          floorGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = floorGlow;
+          ctx.beginPath();
+          ctx.ellipse(0, 136, 175, 36, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cincin orbit bagian belakang
+          ctx.strokeStyle = "rgba(212, 175, 131, 0.35)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(0, 32, 162, 36, 0.14, Math.PI, Math.PI * 2);
+          ctx.stroke();
+
+          // Biji kopi orbit bagian belakang (di belakang gelas)
+          const beanCount = 9;
+          for (let i = 0; i < beanCount; i++) {
+            const theta = (i / beanCount) * Math.PI * 2 + t * 0.45;
+            if (Math.sin(theta) < 0) {
+              const rx = 162;
+              const ry = 36;
+              const tilt = 0.14;
+              const rawX = Math.cos(theta) * rx;
+              const rawY = Math.sin(theta) * ry;
+              const bx = rawX * Math.cos(tilt) - rawY * Math.sin(tilt);
+              const by = 32 + rawX * Math.sin(tilt) + rawY * Math.cos(tilt);
+              drawCoffeeBean(ctx, bx, by, 0.72, theta + 0.5, 0.62);
+            }
+          }
+
+          // Badan gelas tinggi dengan gradasi marmer susu & espreso
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-68, -110);
+          ctx.lineTo(68, -110);
+          ctx.lineTo(58, 122);
+          ctx.quadraticCurveTo(56, 134, 42, 134);
+          ctx.lineTo(-42, 134);
+          ctx.quadraticCurveTo(-56, 134, -58, 122);
+          ctx.closePath();
+          ctx.clip();
+
+          const latteGrad = ctx.createLinearGradient(0, -95, 0, 134);
+          latteGrad.addColorStop(0, "#F8F2EA");
+          latteGrad.addColorStop(0.24, "#E3CCB2");
+          latteGrad.addColorStop(0.58, "#BA8B5E");
+          latteGrad.addColorStop(1, "#845632");
+          ctx.fillStyle = latteGrad;
+          ctx.fillRect(-75, -95, 150, 235);
+
+          // Pusaran marmer espreso di tengah gelas
+          ctx.fillStyle = "rgba(72, 36, 14, 0.28)";
+          ctx.beginPath();
+          ctx.ellipse(-18, 22, 46, 22, 0.32, 0, Math.PI * 2);
+          ctx.ellipse(22, 72, 40, 20, -0.26, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Es batu kristal 3D dengan sisi terang & dalam
+          const iceCubes = [
+            { x: -34, y: -74, w: 34, h: 30, rot: -0.22 },
+            { x: 6, y: -80, w: 36, h: 32, rot: 0.18 },
+            { x: -14, y: -48, w: 32, h: 28, rot: 0.12 },
+            { x: 24, y: -52, w: 30, h: 28, rot: -0.16 },
+          ];
+          iceCubes.forEach((cube) => {
+            ctx.save();
+            ctx.translate(cube.x, cube.y + Math.sin(t * 1.8 + cube.x) * 2);
+            ctx.rotate(cube.rot);
+            const iceFill = ctx.createLinearGradient(
+              -cube.w / 2,
+              -cube.h / 2,
+              cube.w / 2,
+              cube.h / 2,
+            );
+            iceFill.addColorStop(0, "rgba(255, 255, 255, 0.52)");
+            iceFill.addColorStop(0.5, "rgba(245, 238, 230, 0.28)");
+            iceFill.addColorStop(1, "rgba(212, 184, 154, 0.24)");
+            ctx.fillStyle = iceFill;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.68)";
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.roundRect(-cube.w / 2, -cube.h / 2, cube.w, cube.h, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Lapisan micro-foam lembut di permukaan atas
+          ctx.fillStyle = "#FCF8F2";
+          ctx.beginPath();
+          ctx.ellipse(0, -88, 67, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+
+          // Garis luar gelas & dasar kaca tebal
+          ctx.strokeStyle = "rgba(255, 248, 240, 0.48)";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-71, -112);
+          ctx.lineTo(71, -112);
+          ctx.lineTo(60, 124);
+          ctx.quadraticCurveTo(58, 138, 42, 138);
+          ctx.lineTo(-42, 138);
+          ctx.quadraticCurveTo(-58, 138, -60, 124);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(255, 248, 240, 0.20)";
+          ctx.fillRect(-56, 124, 112, 12);
+
+          // Kilau spekular gelas tinggi
+          const specGrad = ctx.createLinearGradient(-56, -100, -38, 115);
+          specGrad.addColorStop(0, "rgba(255, 255, 255, 0.36)");
+          specGrad.addColorStop(1, "rgba(255, 255, 255, 0.03)");
+          ctx.fillStyle = specGrad;
+          ctx.fillRect(-54, -102, 12, 220);
+
+          // Embun dingin halus di dinding luar gelas
+          ctx.fillStyle = "rgba(255, 253, 250, 0.38)";
+          [
+            [-36, 12, 1.5],
+            [-28, 48, 1.8],
+            [32, 24, 1.6],
+            [42, 64, 1.4],
+            [-18, 86, 1.7],
+            [22, 92, 1.5],
+          ].forEach(([dx, dy, dr]) => {
+            ctx.beginPath();
+            ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Cincin orbit bagian depan
+          ctx.strokeStyle = "rgba(226, 195, 155, 0.72)";
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          ctx.ellipse(0, 32, 162, 36, 0.14, 0, Math.PI);
+          ctx.stroke();
+
+          // Biji kopi orbit bagian depan (di depan gelas)
+          for (let i = 0; i < beanCount; i++) {
+            const theta = (i / beanCount) * Math.PI * 2 + t * 0.45;
+            if (Math.sin(theta) >= 0) {
+              const rx = 162;
+              const ry = 36;
+              const tilt = 0.14;
+              const rawX = Math.cos(theta) * rx;
+              const rawY = Math.sin(theta) * ry;
+              const bx = rawX * Math.cos(tilt) - rawY * Math.sin(tilt);
+              const by = 32 + rawX * Math.sin(tilt) + rawY * Math.cos(tilt);
+              const beanScale = 0.9 + Math.sin(theta) * 0.18;
+              drawCoffeeBean(ctx, bx, by, beanScale, theta + 0.5, 1);
+            }
+          }
+
+          ctx.restore();
+        }
+
+        const heroCanvas = document.getElementById("heroCanvas");
+        const heroCtx = heroCanvas.getContext("2d");
+
+        function resizeCanvasToDisplaySize(canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const width = Math.max(1, Math.floor(rect.width * dpr));
+          const height = Math.max(1, Math.floor(rect.height * dpr));
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+          }
+          return { width: rect.width, height: rect.height, dpr };
+        }
+
+        function updateHeroHUD(p) {
+          const pct = Math.round(p * 100);
+          document.getElementById("heroProgressFill").style.width =
+            `${Math.max(4, pct)}%`;
+          document.getElementById("stagePercentText").textContent = `${pct}%`;
+
+          const stageLabel = document.getElementById("stageLabelText");
+          const leftContent = document.getElementById("heroLeftContent");
+          const headline = document.getElementById("heroHeadline");
+          const subtext = document.getElementById("heroSubtext");
+          const eyebrow = document.getElementById("heroEyebrow");
+          const watermarkEcho = document.getElementById("watermarkEcho");
+
+          let activeIdx = 0;
+          if (p < 0.34) {
+            activeIdx = 0;
+            currentActiveStageKey = "espresso";
+            stageLabel.textContent = "01 · ESPRESO";
+            eyebrow.innerHTML =
+              '<span>COLD BREW</span><span class="w-1 h-1 rounded-full bg-caramel-400/60"></span><span>ESPRESO</span>';
+            headline.innerHTML = "“BIARKAN RASA<br/>BERTABRAKAN.”";
+            subtext.textContent =
+              "Ekstraksi ganda murni dengan krema keemasan, sirup karamel lembut, dan biji kopi panggang pilihan.";
+            leftContent.style.opacity = "1";
+            leftContent.style.transform = "translateY(0px)";
+            if (watermarkEcho) watermarkEcho.style.opacity = "1";
+          } else if (p < 0.68) {
+            activeIdx = 1;
+            currentActiveStageKey = "collision";
+            stageLabel.textContent = "02 · KOLISI RASA";
+            eyebrow.innerHTML =
+              '<span>TUMBUKAN RASA</span><span class="w-1 h-1 rounded-full bg-caramel-400/60"></span><span>MICRO-FOAM</span>';
+            headline.innerHTML = "“ESPRESO BERTEMU<br/>SUSU DINGIN.”";
+            subtext.textContent =
+              "Susu dingin segar bertemu espreso panas dalam pusaran rasa yang eksplosif dan seimbang.";
+            leftContent.style.opacity = "0.94";
+            leftContent.style.transform = "translateY(-4px)";
+            if (watermarkEcho) watermarkEcho.style.opacity = "0.25";
+          } else {
+            activeIdx = 2;
+            currentActiveStageKey = "latte";
+            stageLabel.textContent = "03 · ICED LATTE";
+            eyebrow.innerHTML =
+              '<span>ORBIT DINGIN</span><span class="w-1 h-1 rounded-full bg-caramel-400/60"></span><span>TEKSTUR LEMBUT</span>';
+            headline.innerHTML = "“SENSASI DINGIN<br/>MENYEGARKAN.”";
+            subtext.textContent =
+              "Sajian dingin menyegarkan dengan es kristal dan aroma biji kopi sangrai.";
+            leftContent.style.opacity = "1";
+            leftContent.style.transform = "translateY(0px)";
+            if (watermarkEcho) watermarkEcho.style.opacity = "0";
+          }
+
+          document.querySelectorAll(".stage-dot").forEach((btn, idx) => {
+            if (idx === activeIdx) {
+              btn.classList.remove("text-cream-100/50");
+              btn.classList.add("text-cream-100", "bg-white/15");
+            } else {
+              btn.classList.add("text-cream-100/50");
+              btn.classList.remove("text-cream-100", "bg-white/15");
+            }
+          });
+        }
+
+        function renderHeroFrame(timestamp) {
+          if (!document.body.contains(heroCanvas)) return;
+          animTime = timestamp * 0.001;
+
+          if (isAutoPlaying && !userHasScrolled) {
+            targetProgress =
+              (Math.sin(animTime * 0.42 - Math.PI / 2) + 1) * 0.5;
+          }
+
+          scrollProgress += (targetProgress - scrollProgress) * 0.09;
+          updateHeroHUD(scrollProgress);
+
+          const { width, height, dpr } = resizeCanvasToDisplaySize(heroCanvas);
+          heroCtx.save();
+          heroCtx.scale(dpr, dpr);
+          heroCtx.clearRect(0, 0, width, height);
+
+          const isMobile = width < 768;
+          const cx = isMobile ? width * 0.52 : width * 0.65;
+          const cy = isMobile ? height * 0.58 : height * 0.54;
+          const baseScale = isMobile
+            ? Math.min(width / 420, 0.92)
+            : Math.min(width / 1080, 1.28);
+
+          if (scrollProgress < 0.36) {
+            const localT = scrollProgress / 0.36;
+            const espressoAlpha = localT < 0.7 ? 1 : 1 - (localT - 0.7) / 0.3;
+            const collisionAlpha = localT > 0.65 ? (localT - 0.65) / 0.35 : 0;
+
+            renderEspressoScene(
+              heroCtx,
+              cx,
+              cy + 12,
+              baseScale * (1 + localT * 0.05),
+              animTime,
+              espressoAlpha,
+            );
+            if (collisionAlpha > 0.01) {
+              renderCollisionScene(
+                heroCtx,
+                cx,
+                cy,
+                baseScale * (0.94 + collisionAlpha * 0.08),
+                animTime,
+                collisionAlpha,
+              );
+            }
+          } else if (scrollProgress < 0.72) {
+            const localT = (scrollProgress - 0.36) / 0.36;
+            const collisionAlpha =
+              localT > 0.72 ? 1 - (localT - 0.72) / 0.28 : 1;
+            const latteAlpha = localT > 0.68 ? (localT - 0.68) / 0.32 : 0;
+
+            renderCollisionScene(
+              heroCtx,
+              cx,
+              cy - 6,
+              baseScale * 1.04,
+              animTime,
+              collisionAlpha,
+            );
+            if (latteAlpha > 0.01) {
+              renderIcedLatteScene(
+                heroCtx,
+                cx,
+                cy + 8,
+                baseScale * (0.95 + latteAlpha * 0.06),
+                animTime,
+                latteAlpha,
+              );
+            }
+          } else {
+            const localT = (scrollProgress - 0.72) / 0.28;
+            renderIcedLatteScene(
+              heroCtx,
+              cx,
+              cy + 8,
+              baseScale * (1.01 + localT * 0.03),
+              animTime,
+              1,
+            );
+          }
+
+          heroCtx.restore();
+          heroAnimFrameId = requestAnimationFrame(renderHeroFrame);
+        }
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const heroEl = document.getElementById("hero");
+            const rect = heroEl.getBoundingClientRect();
+            const scrollableDistance = rect.height - window.innerHeight;
+
+            if (scrollableDistance > 0 && window.scrollY > 15) {
+              userHasScrolled = true;
+              isAutoPlaying = false;
+              updateAutoPlayUI();
+              const scrolled = Math.min(
+                Math.max(-rect.top, 0),
+                scrollableDistance,
+              );
+              targetProgress = scrolled / scrollableDistance;
+            }
+
+            const navbar = document.getElementById("mainNavbar");
+            if (window.scrollY > 40) {
+              navbar.classList.add(
+                "bg-espresso-950/90",
+                "backdrop-blur-md",
+                "border-cream-100/10",
+                "shadow-lg",
+              );
+              navbar.classList.remove("border-transparent");
+            } else {
+              navbar.classList.remove(
+                "bg-espresso-950/90",
+                "backdrop-blur-md",
+                "border-cream-100/10",
+                "shadow-lg",
+              );
+              navbar.classList.add("border-transparent");
+            }
+          },
+          { passive: true },
+        );
+
+        function toggleHeroAutoPlay() {
+          isAutoPlaying = !isAutoPlaying;
+          if (isAutoPlaying) {
+            userHasScrolled = false;
+          }
+          updateAutoPlayUI();
+        }
+
+        function updateAutoPlayUI() {
+          const dot = document.getElementById("autoPlayDot");
+          const label = document.getElementById("autoPlayLabel");
+          if (isAutoPlaying) {
+            dot.classList.add("animate-pulse", "bg-caramel-400");
+            dot.classList.remove("bg-cream-100/40");
+            label.textContent = "GERAK OTOMATIS";
+          } else {
+            dot.classList.remove("animate-pulse", "bg-caramel-400");
+            dot.classList.add("bg-cream-100/40");
+            label.textContent = "MODE GULIR";
+          }
+        }
+
+        function jumpToStage(progressVal) {
+          isAutoPlaying = false;
+          userHasScrolled = true;
+          updateAutoPlayUI();
+          targetProgress = progressVal;
+          const heroEl = document.getElementById("hero");
+          const scrollableDistance = heroEl.offsetHeight - window.innerHeight;
+          window.scrollTo({
+            top: heroEl.offsetTop + scrollableDistance * progressVal,
+            behavior: "smooth",
+          });
+        }
+
+        function scrubToClick(e) {
+          const track = document.getElementById("heroProgressTrack");
+          const rect = track.getBoundingClientRect();
+          const ratio = Math.min(
+            Math.max((e.clientX - rect.left) / rect.width, 0),
+            1,
+          );
+          jumpToStage(ratio);
+        }
+
+        function renderProductCardCanvases() {
+          const cards = [
+            { id: "cardCanvasEspresso", type: "espresso" },
+            { id: "cardCanvasCollision", type: "collision" },
+            { id: "cardCanvasLatte", type: "latte" },
+          ];
+
+          cards.forEach((item) => {
+            const canvas = document.getElementById(item.id);
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const { width, height, dpr } = resizeCanvasToDisplaySize(canvas);
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            const bg = ctx.createRadialGradient(
+              width * 0.5,
+              height * 0.52,
+              10,
+              width * 0.5,
+              height * 0.52,
+              width * 0.65,
+            );
+            bg.addColorStop(0, "#2C1B12");
+            bg.addColorStop(0.6, "#170E0A");
+            bg.addColorStop(1, "#0E0806");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, width, height);
+
+            const s = Math.min(width / 340, height / 260) * 0.85;
+            if (item.type === "espresso") {
+              renderEspressoScene(ctx, width * 0.5, height * 0.52, s, 0.8, 1);
+            } else if (item.type === "collision") {
+              renderCollisionScene(
+                ctx,
+                width * 0.5,
+                height * 0.54,
+                s * 0.92,
+                1.1,
+                1,
+              );
+            } else {
+              renderIcedLatteScene(
+                ctx,
+                width * 0.5,
+                height * 0.52,
+                s * 0.86,
+                0.5,
+                1,
+              );
+            }
+
+            ctx.restore();
+          });
+        }
+
+        function openCustomizer(drinkKey = "collision") {
+          const drink = DRINKS_CATALOG[drinkKey] || DRINKS_CATALOG.collision;
+          customizerState = {
+            base: drink.key,
+            roast: "Dark Roast Sumatra",
+            milk: drink.defaultMilk,
+            drizzle: drink.defaultDrizzle,
+            ice: drink.defaultIce,
+          };
+
+          document.getElementById("customizerModal").classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+          syncCustomizerUI();
+          renderCustomizerPreview();
+        }
+
+        function closeCustomizer() {
+          document.getElementById("customizerModal").classList.add("hidden");
+          document.body.style.overflow = "";
+        }
+
+        function selectCustomOption(category, value) {
+          customizerState[category] = value;
+          if (category === "base") {
+            const drink = DRINKS_CATALOG[value];
+            customizerState.milk = drink.defaultMilk;
+            customizerState.ice = drink.defaultIce;
+            customizerState.drizzle = drink.defaultDrizzle;
+          }
+          syncCustomizerUI();
+          renderCustomizerPreview();
+        }
+
+        function calculateCustomPrice() {
+          const base = DRINKS_CATALOG[customizerState.base]?.basePrice || 36000;
+          const milkExtra =
+            customizerState.milk === "Susu Oat Barista" ||
+            customizerState.milk === "Susu Almond"
+              ? 5000
+              : 0;
+          return base + milkExtra;
+        }
+
+        function syncCustomizerUI() {
+          const groups = {
+            baseDrinkOptions: customizerState.base,
+            roastOptions: customizerState.roast,
+            milkOptions: customizerState.milk,
+            drizzleOptions: customizerState.drizzle,
+            iceOptions: customizerState.ice,
+          };
+
+          Object.entries(groups).forEach(([containerId, activeVal]) => {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll(".custom-opt-btn").forEach((btn) => {
+              if (btn.dataset.val === activeVal) {
+                btn.classList.add(
+                  "border-caramel-400",
+                  "bg-caramel-500/15",
+                  "text-cream-100",
+                );
+                btn.classList.remove(
+                  "border-cream-100/15",
+                  "bg-espresso-950/60",
+                  "text-cream-100/65",
+                );
+              } else {
+                btn.classList.remove(
+                  "border-caramel-400",
+                  "bg-caramel-500/15",
+                  "text-cream-100",
+                );
+                btn.classList.add(
+                  "border-cream-100/15",
+                  "bg-espresso-950/60",
+                  "text-cream-100/65",
+                );
+              }
+            });
+          });
+
+          const drink = DRINKS_CATALOG[customizerState.base];
+          const priceFormatted = formatRupiah(calculateCustomPrice());
+          document.getElementById("previewDrinkTitle").textContent =
+            drink.customTitle;
+          document.getElementById("previewDrinkPrice").textContent =
+            priceFormatted;
+          document.getElementById("customizerBottomPrice").textContent =
+            priceFormatted;
+          document.getElementById("previewDrinkSummary").textContent =
+            `${customizerState.roast} · ${customizerState.milk} · ${customizerState.drizzle} · ${customizerState.ice}`;
+        }
+
+        function renderCustomizerPreview() {
+          const canvas = document.getElementById("customizerPreviewCanvas");
+          if (!canvas) return;
+          const ctx = canvas.getContext("2d");
+          const { width, height, dpr } = resizeCanvasToDisplaySize(canvas);
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, width, height);
+
+          const s = Math.min(width, height) / 310;
+          if (customizerState.base === "espresso") {
+            renderEspressoScene(ctx, width * 0.5, height * 0.52, s, 0.9, 1);
+          } else if (customizerState.base === "collision") {
+            renderCollisionScene(
+              ctx,
+              width * 0.5,
+              height * 0.54,
+              s * 0.92,
+              1.2,
+              1,
+            );
+          } else {
+            renderIcedLatteScene(
+              ctx,
+              width * 0.5,
+              height * 0.52,
+              s * 0.85,
+              0.7,
+              1,
+            );
+          }
+          ctx.restore();
+        }
+
+        function addCustomCupToBag() {
+          const drink = DRINKS_CATALOG[customizerState.base];
+          const unitPrice = calculateCustomPrice();
+          const details = `${customizerState.roast} · ${customizerState.milk} · ${customizerState.drizzle} · ${customizerState.ice}`;
+
+          const existing = cartItems.find(
+            (item) =>
+              item.title === drink.customTitle && item.details === details,
+          );
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cartItems.push({
+              id: Date.now(),
+              title: drink.customTitle,
+              details,
+              price: unitPrice,
+              qty: 1,
+            });
+          }
+
+          updateCartBadge();
+          closeCustomizer();
+          showToast(`${drink.customTitle} ditambahkan ke tas pesanan Anda.`);
+        }
+
+        function updateCartBadge() {
+          const badge = document.getElementById("cartCountBadge");
+          const totalQty = cartItems.reduce((acc, item) => acc + item.qty, 0);
+          if (totalQty > 0) {
+            badge.textContent = totalQty;
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        }
+
+        function openCartDrawer() {
+          renderCartItems();
+          document.getElementById("cartDrawer").classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeCartDrawer() {
+          document.getElementById("cartDrawer").classList.add("hidden");
+          document.body.style.overflow = "";
+        }
+
+        function updateCartItemQty(index, delta) {
+          if (!cartItems[index]) return;
+          cartItems[index].qty += delta;
+          if (cartItems[index].qty <= 0) {
+            cartItems.splice(index, 1);
+          }
+          updateCartBadge();
+          renderCartItems();
+        }
+
+        function renderCartItems() {
+          const list = document.getElementById("cartItemsList");
+          const subtotalEl = document.getElementById("cartSubtotalText");
+
+          if (cartItems.length === 0) {
+            list.innerHTML = `
+            <div class="py-12 text-center border border-dashed border-cream-100/15 rounded-xl px-4">
+              <p class="font-display text-lg text-cream-100/80 mb-2">Tas pesanan Anda masih kosong.</p>
+              <p class="text-xs text-cream-100/50 mb-5">Racik espreso murni, kolisi signature, atau iced latte untuk memulai.</p>
+              <button type="button" onclick="closeCartDrawer(); openCustomizer('collision');" class="px-5 py-2.5 rounded-lg bg-caramel-500 text-espresso-950 font-bold text-[11px] uppercase tracking-widest">
+                RACIK GELASMU
+              </button>
+            </div>
+          `;
+            subtotalEl.textContent = "Rp 0";
+            return;
+          }
+
+          let total = 0;
+          list.innerHTML = cartItems
+            .map((item, idx) => {
+              total += item.price * item.qty;
+              return `
+            <div class="p-4 rounded-xl bg-espresso-950/90 border border-cream-100/10 flex items-start justify-between gap-3">
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display text-base font-semibold text-cream-100">${item.title}</h4>
+                  <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-cream-100/40 hover:text-cream-100 p-1" aria-label="Hapus item">✕</button>
+                </div>
+                <p class="text-[11px] text-cream-100/60 mt-1 leading-relaxed">${item.details}</p>
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-xs font-bold text-caramel-400">${formatRupiah(item.price * item.qty)}</span>
+                  <div class="inline-flex items-center gap-2 bg-espresso-900 border border-cream-100/15 rounded-lg px-2 py-1">
+                    <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-5 h-5 flex items-center justify-center text-xs text-cream-100/80 hover:text-caramel-400">−</button>
+                    <span class="text-xs font-semibold text-cream-100 min-w-[16px] text-center">${item.qty}</span>
+                    <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-5 h-5 flex items-center justify-center text-xs text-cream-100/80 hover:text-caramel-400">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+
+          subtotalEl.textContent = formatRupiah(total);
+        }
+
+        function removeCartItem(index) {
+          cartItems.splice(index, 1);
+          updateCartBadge();
+          renderCartItems();
+        }
+
+        function updateOrdersDataBadge() {
+          const badge = document.getElementById("ordersDataCountBadge");
+          const adminBtn = document.getElementById("adminOrdersBtn");
+          if (badge) badge.textContent = incomingOrders.length;
+          if (adminBtn) {
+            if (isAdminLoggedIn) {
+              adminBtn.classList.remove("hidden");
+              adminBtn.classList.add("flex");
+            } else {
+              adminBtn.classList.add("hidden");
+              adminBtn.classList.remove("flex");
+            }
+          }
+        }
+
+        function renderIncomingOrders() {
+          const container = document.getElementById("ordersDataList");
+          if (!container) return;
+
+          if (!isAdminLoggedIn) {
+            container.innerHTML = `
+            <div class="py-10 text-center border border-dashed border-cream-100/15 rounded-xl px-4">
+              <p class="font-display text-lg text-cream-100/80 mb-1">Akses terbatas hanya untuk admin.</p>
+              <p class="text-xs text-cream-100/50">Silakan masuk dengan akun admin untuk melihat data pesanan masuk.</p>
+            </div>
+          `;
+            return;
+          }
+
+          if (incomingOrders.length === 0) {
+            container.innerHTML = `
+            <div class="py-10 text-center border border-dashed border-cream-100/15 rounded-xl px-4">
+              <p class="font-display text-lg text-cream-100/80 mb-1">Belum ada data pesanan masuk.</p>
+              <p class="text-xs text-cream-100/50">Setiap pesanan yang dikonfirmasi akan otomatis masuk dan tersimpan di data.</p>
+            </div>
+          `;
+            return;
+          }
+
+          container.innerHTML = incomingOrders
+            .map((order) => {
+              const itemsSummary = (order.items || [])
+                .map((i) => `${i.qty}x ${i.title} (${i.details})`)
+                .join(" · ");
+              const paymentLabel =
+                order.paymentMethod || "Cash (Tunai di Kasir)";
+              return `
+            <div class="p-4 rounded-xl bg-espresso-950/90 border border-cream-100/10 hover:border-caramel-500/35 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display text-base font-semibold text-cream-100">${order.customerName || "Pelanggan"}</span>
+                  <span class="text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-caramel-500/15 text-caramel-300">${order.status || "DITERIMA"}</span>
+                  <span class="text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${paymentLabel}</span>
+                </div>
+                <span class="text-sm font-bold text-caramel-400">${formatRupiah(order.total || 0)}</span>
+              </div>
+              <p class="text-xs text-cream-100/70 leading-relaxed">${itemsSummary}</p>
+              <p class="text-[10px] text-cream-100/45 mt-2">${order.createdAtLabel || ""}</p>
+            </div>
+          `;
+            })
+            .join("");
+        }
+
+        function openOrdersDataModal() {
+          if (!isAdminLoggedIn) {
+            showToast(
+              "Data pesanan hanya bisa dilihat oleh admin. Silakan masuk sebagai admin.",
+            );
+            openModal("signInModal");
+            return;
+          }
+          renderIncomingOrders();
+          openModal("ordersDataModal");
+        }
+
+        function logoutAdmin() {
+          isAdminLoggedIn = false;
+          updateOrdersDataBadge();
+          renderIncomingOrders();
+          closeModal("ordersDataModal");
+          document.getElementById("signInBtn").textContent = "MASUK";
+          showToast("Anda telah keluar dari sesi admin.");
+        }
+
+        async function persistOrderToDatabase(orderRecord) {
+          if (!orderRecord.orderId) {
+            orderRecord.orderId =
+              "ORD-" +
+              Date.now() +
+              "-" +
+              Math.random().toString(36).slice(2, 7);
+          }
+
+          const alreadyExists = incomingOrders.some(
+            (o) => o.orderId === orderRecord.orderId,
+          );
+          if (!alreadyExists) {
+            incomingOrders.unshift(orderRecord);
+            incomingOrders.sort(
+              (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+            );
+          }
+
+          updateOrdersDataBadge();
+          renderIncomingOrders();
+
+          if (window.__mariaOrdersSync && window.__mariaOrdersSync.db) {
+            try {
+              const { db, appId, collection, doc, setDoc } =
+                window.__mariaOrdersSync;
+              const orderDocRef = doc(
+                db,
+                "artifacts",
+                appId,
+                "public",
+                "data",
+                "maria_coffee_orders",
+                orderRecord.orderId,
+              );
+              await setDoc(orderDocRef, orderRecord);
+            } catch (err) {
+              console.error("Gagal menyimpan pesanan ke database:", err);
+            }
+          }
+        }
+
+        async function checkoutOrder() {
+          if (cartItems.length === 0) {
+            showToast("Tambahkan racikan kopi ke tas pesanan terlebih dahulu.");
+            return;
+          }
+
+          const nameInput = document.getElementById("customerOrderName");
+          const customerName =
+            nameInput && nameInput.value.trim()
+              ? nameInput.value.trim()
+              : "Pelanggan Kasir";
+          const selectedPaymentEl = document.querySelector(
+            'input[name="paymentMethod"]:checked',
+          );
+          const paymentMethod = selectedPaymentEl
+            ? selectedPaymentEl.value
+            : "Cash (Tunai di Kasir)";
+          const total = cartItems.reduce(
+            (sum, item) => sum + item.price * item.qty,
+            0,
+          );
+          const now = new Date();
+
+          const orderRecord = {
+            orderId:
+              "ORD-" +
+              now.getTime() +
+              "-" +
+              Math.random().toString(36).slice(2, 7),
+            customerName,
+            paymentMethod,
+            items: cartItems.map((item) => ({
+              title: item.title,
+              details: item.details,
+              price: item.price,
+              qty: item.qty,
+            })),
+            total,
+            status: "MENUNGGU PEMBAYARAN CASH",
+            createdAt: now.getTime(),
+            createdAtLabel: now.toLocaleString("id-ID", {
+              dateStyle: "medium",
+              timeStyle: "short",
+            }),
+          };
+
+          cartItems = [];
+          if (nameInput) nameInput.value = "";
+          updateCartBadge();
+          renderCartItems();
+          closeCartDrawer();
+
+          await persistOrderToDatabase(orderRecord);
+          showToast(
+            `Pesanan ${customerName} (${paymentMethod}) berhasil masuk ke data admin!`,
+          );
+        }
+
+        window.addEventListener("maria-orders-updated", (event) => {
+          if (Array.isArray(event.detail)) {
+            const mergedMap = new Map();
+            event.detail.forEach((row) => {
+              const key = row.orderId || row.id;
+              if (key) mergedMap.set(key, { ...row, orderId: key });
+            });
+            incomingOrders.forEach((localRow) => {
+              const key = localRow.orderId || localRow.id;
+              if (key && !mergedMap.has(key)) {
+                mergedMap.set(key, localRow);
+              }
+            });
+            incomingOrders = Array.from(mergedMap.values()).sort(
+              (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+            );
+            updateOrdersDataBadge();
+            renderIncomingOrders();
+          }
+        });
+
+        function toggleSearchBar() {
+          const panel = document.getElementById("searchBarPanel");
+          panel.classList.toggle("hidden");
+          if (!panel.classList.contains("hidden")) {
+            const input = document.getElementById("quickSearchInput");
+            input.focus();
+            handleQuickSearch("");
+          }
+        }
+
+        function handleQuickSearch(query) {
+          const q = query.toLowerCase().trim();
+          const resultsEl = document.getElementById("quickSearchResults");
+          const items = Object.values(DRINKS_CATALOG).filter(
+            (d) =>
+              d.title.toLowerCase().includes(q) ||
+              d.customTitle.toLowerCase().includes(q) ||
+              d.desc.toLowerCase().includes(q),
+          );
+
+          resultsEl.innerHTML = items
+            .map(
+              (item) => `
+          <button type="button" onclick="toggleSearchBar(); openCustomizer('${item.key}')" class="text-left p-3 rounded-xl bg-white/5 hover:bg-caramel-500/15 border border-cream-100/10 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-sm font-semibold text-cream-100">${item.title}</span>
+              <span class="text-xs text-caramel-400">${formatRupiah(item.basePrice)}</span>
+            </div>
+            <p class="text-[11px] text-cream-100/60 mt-1 line-clamp-1">${item.desc}</p>
+          </button>
+        `,
+            )
+            .join("");
+        }
+
+        function openModal(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeModal(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+          document.body.style.overflow = "";
+        }
+
+        function toggleMobileMenu() {
+          const drawer = document.getElementById("mobileMenuDrawer");
+          drawer.classList.toggle("hidden");
+        }
+
+        function submitContactForm(e) {
+          e.preventDefault();
+          e.target.reset();
+          closeModal("contactModal");
+          showToast(
+            "Terima kasih. Kepala roaster kami akan segera menghubungi Anda.",
+          );
+        }
+
+        function submitSignIn(e) {
+          e.preventDefault();
+          const emailInput = document
+            .getElementById("signInEmail")
+            .value.trim()
+            .toLowerCase();
+          const passInput = document.getElementById("signInPassword").value;
+
+          if (
+            emailInput === ADMIN_CREDENTIALS.email ||
+            emailInput.startsWith("admin@")
+          ) {
+            if (passInput !== ADMIN_CREDENTIALS.passcode) {
+              showToast(
+                "Kata sandi admin salah. Gunakan kata sandi admin yang valid.",
+              );
+              return;
+            }
+            isAdminLoggedIn = true;
+            updateOrdersDataBadge();
+            renderIncomingOrders();
+            document.getElementById("signInBtn").textContent = "ADMIN";
+            e.target.reset();
+            closeModal("signInModal");
+            showToast("Login admin berhasil. Menu Data Pesanan kini terbuka.");
+            return;
+          }
+
+          isAdminLoggedIn = false;
+          updateOrdersDataBadge();
+          const name = emailInput.split("@")[0].toUpperCase();
+          document.getElementById("signInBtn").textContent = name.slice(0, 10);
+          e.target.reset();
+          closeModal("signInModal");
+          showToast(`Selamat datang kembali, ${name}. Poin anggota aktif.`);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+          const toast = document.getElementById("toastBanner");
+          document.getElementById("toastMessage").textContent = msg;
+          toast.classList.remove("translate-y-20", "opacity-0");
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toast.classList.add("translate-y-20", "opacity-0");
+          }, 3400);
+        }
+
+        Object.defineProperty(window, "currentActiveStageKey", {
+          get: function () {
+            return currentActiveStageKey;
+          },
+        });
+        window.openCustomizer = openCustomizer;
+        window.closeCustomizer = closeCustomizer;
+        window.selectCustomOption = selectCustomOption;
+        window.addCustomCupToBag = addCustomCupToBag;
+        window.openCartDrawer = openCartDrawer;
+        window.closeCartDrawer = closeCartDrawer;
+        window.updateCartItemQty = updateCartItemQty;
+        window.removeCartItem = removeCartItem;
+        window.checkoutOrder = checkoutOrder;
+        window.openOrdersDataModal = openOrdersDataModal;
+        window.logoutAdmin = logoutAdmin;
+        window.toggleSearchBar = toggleSearchBar;
+        window.handleQuickSearch = handleQuickSearch;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.submitContactForm = submitContactForm;
+        window.submitSignIn = submitSignIn;
+        window.toggleHeroAutoPlay = toggleHeroAutoPlay;
+        window.jumpToStage = jumpToStage;
+        window.scrubToClick = scrubToClick;
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeCustomizer();
+            closeCartDrawer();
+            closeModal("ordersDataModal");
+            closeModal("archivesModal");
+            closeModal("contactModal");
+            closeModal("signInModal");
+            document.getElementById("searchBarPanel").classList.add("hidden");
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          renderProductCardCanvases();
+          if (
+            !document
+              .getElementById("customizerModal")
+              .classList.contains("hidden")
+          ) {
+            renderCustomizerPreview();
+          }
+        });
+
+        function initCoffeeCollision() {
+          renderProductCardCanvases();
+          updateOrdersDataBadge();
+          renderIncomingOrders();
+          if (heroAnimFrameId) cancelAnimationFrame(heroAnimFrameId);
+          heroAnimFrameId = requestAnimationFrame(renderHeroFrame);
+        }
+
+        if (
+          document.readyState === "complete" ||
+          document.readyState === "interactive"
+        ) {
+          initCoffeeCollision();
+        } else {
+          window.addEventListener("load", initCoffeeCollision);
+        }
+      })();
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        signInWithCustomToken,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        onSnapshot,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      try {
+        const appId =
+          typeof __app_id !== "undefined" ? __app_id : "maria-coffee-default";
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
+
+          if (
+            typeof __initial_auth_token !== "undefined" &&
+            __initial_auth_token
+          ) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          const user = auth.currentUser;
+          if (user) {
+            window.__mariaOrdersSync = { db, appId, collection, doc, setDoc };
+            const ordersCol = collection(
+              db,
+              "artifacts",
+              appId,
+              "public",
+              "data",
+              "maria_coffee_orders",
+            );
+            onSnapshot(
+              ordersCol,
+              (snapshot) => {
+                const rows = [];
+                snapshot.forEach((docSnap) => {
+                  const data = docSnap.data();
+                  rows.push({
+                    id: docSnap.id,
+                    orderId: data.orderId || docSnap.id,
+                    ...data,
+                  });
+                });
+                rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                window.dispatchEvent(
+                  new CustomEvent("maria-orders-updated", { detail: rows }),
+                );
+              },
+              (err) => {
+                console.error("Gagal memuat data pesanan:", err);
+              },
+            );
+          }
+        }
+      } catch (err) {
+        console.error("Inisialisasi penyimpanan pesanan:", err);
+      }
+    </script>
+  </body>
+</html>
